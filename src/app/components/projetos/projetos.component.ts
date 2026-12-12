@@ -11,7 +11,7 @@ const VID = (path: string) => `assets/videos/projetos/${path}`;
 const SCENES: Scene[] = [
   {
     kind: 'hero',
-    kicker: 'Do voo à planta',
+    kicker: 'Aerofotogrametria RTK',
     title: 'O terreno em alta resolução.',
     video: {
       src: VID('beira-rio-transition.mp4'),

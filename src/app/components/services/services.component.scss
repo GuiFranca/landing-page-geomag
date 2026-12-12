@@ -183,12 +183,44 @@
     grid-template-columns: 1fr;
   }
 
-  // 12 cards empilhados: padding menor encurta a rolagem sem apertar o texto
+  // 12 cards empilhados passavam de 4000px de rolagem: no mobile cada card vira uma linha
+  // compacta (icone a esquerda, titulo e descricao a direita); numero e tag saem
   .feat-card {
-    padding: var(--sp-6);
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: var(--sp-4);
+    align-items: start;
+    padding: var(--sp-5);
   }
 
   .feat-card__icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0;
+    grid-row: span 2;
+  }
+
+  .feat-card__num,
+  .feat-card__tag {
+    display: none;
+  }
+
+  .feat-card__title {
+    margin-bottom: var(--sp-1);
+    line-height: 1.25;
+  }
+
+  .feat-card__desc {
+    margin-bottom: 0;
+    line-height: 1.6;
+  }
+
+  // o card de contato nao tem icone: o conteudo ocupa a linha inteira
+  .feat-card--cta > * {
+    grid-column: 1 / -1;
+  }
+
+  .feat-card--cta .feat-card__desc {
     margin-bottom: var(--sp-4);
   }
 

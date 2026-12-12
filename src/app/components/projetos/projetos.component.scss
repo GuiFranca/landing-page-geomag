@@ -46,6 +46,8 @@
 .pj-mosaic {
   &__hero-row {
     --pj-scene-height: 40vh;
+    // no mobile o banner tinha 70vh (~590px) para uma linha de texto
+    --pj-scene-height-mobile: 48vh;
     --pj-scene-gap: 0px;
     overflow: hidden;
   }

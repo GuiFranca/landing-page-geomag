@@ -54,7 +54,11 @@
   &__kicker {
     margin-bottom: 14px;
     color: var(--accent-light);
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+    // chip translucido: o rotulo pequeno le sobre qualquer textura de foto
+    padding: 6px 14px;
+    border-radius: var(--r-full);
+    background: rgba(8, 20, 30, 0.6);
+    backdrop-filter: blur(6px);
 
     &::before {
       background: var(--accent-light);

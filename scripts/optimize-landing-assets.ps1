@@ -15,7 +15,11 @@ function Convert-Asset {
         [int]$MaxWidth,
         [int]$MaxHeight = 0,
         [int]$Quality,
-        [switch]$Trim
+        [switch]$Trim,
+        # Torna transparente o fundo opaco que encosta na borda (flood fill a partir do canto).
+        [switch]$ClearBg,
+        # Achata sobre branco antes do flood fill (fundo branco semitransparente).
+        [switch]$Flatten
     )
     if (-not (Test-Path $Source)) {
         Write-Warning "ausente: $Source"
@@ -26,7 +30,16 @@ function Convert-Asset {
     # -trim remove a margem vazia do arquivo original: sem isso logos com muito respiro
     # (longitude, solve, vec...) ficam minusculos dentro da caixa fixa do marquee.
     $trimArgs = if ($Trim) { @('-fuzz', '8%', '-trim', '+repage') } else { @() }
-    & magick $Source @trimArgs -resize $geometry -quality $Quality -define webp:method=6 $Destination
+    # Os logos de clientes sao exibidos em silhueta branca sobre o painel escuro
+    # (filter no CSS). Um fundo opaco viraria um bloco branco, entao ele sai aqui.
+    $bgArgs = @()
+    if ($ClearBg) {
+        $flat = if ($Flatten) { @('-background', 'white', '-alpha', 'remove') } else { @() }
+        $corner = (& magick $Source @flat -format '%[pixel:p{0,0}]' info:)
+        $bgArgs = $flat + @('-alpha', 'set', '-bordercolor', $corner, '-border', '1', '-fuzz', '14%',
+            '-fill', 'none', '-draw', 'color 0,0 floodfill', '-shave', '1x1')
+    }
+    & magick $Source @bgArgs @trimArgs -resize $geometry -quality $Quality -define webp:method=6 $Destination
     if ($LASTEXITCODE -ne 0) { throw "magick falhou em $Source" }
     $after = (Get-Item $Destination).Length
     $pct = [math]::Round((1 - $after / $before) * 100)
@@ -36,6 +49,8 @@ function Convert-Asset {
 
 Write-Host "`n== Logos de clientes (360x144, 2x da caixa real 180x72 / 150x56) ==" -ForegroundColor Cyan
 $clientes = Join-Path $root 'src/assets/images/clientes'
+# Logos entregues com fundo opaco (branco, azul ou vermelho) em vez de transparente.
+$clientesFundoOpaco = @('armelin', 'cawf', 'granja-lobo', 'solve', 'teani', 'tpf', 'zuin')
 # Um .webp gerado por esta mesma rotina fica no mesmo diretorio que o
 # original (nao apagamos o .png/.jpg). Para nao reprocessar a propria saida
 # como se fosse fonte, agrupamos por nome base e so tratamos o .webp como
@@ -50,7 +65,9 @@ Get-ChildItem -Path $clientes -File |
         $source = $files | Where-Object { $_.Extension -ne '.webp' } | Select-Object -First 1
         if (-not $source) { $source = $files | Select-Object -First 1 }
         $dest = Join-Path $clientes ($baseName + '.webp')
-        Convert-Asset -Source $source.FullName -Destination $dest -MaxWidth 360 -MaxHeight 144 -Quality 86 -Trim
+        $clear = $baseName -in $clientesFundoOpaco
+        $flatten = $baseName -eq 'solve'
+        Convert-Asset -Source $source.FullName -Destination $dest -MaxWidth 360 -MaxHeight 144 -Quality 86 -Trim -ClearBg:$clear -Flatten:$flatten
     }
 
 Write-Host "`n== Logo do header (392px, 2x dos 196px exibidos) ==" -ForegroundColor Cyan
