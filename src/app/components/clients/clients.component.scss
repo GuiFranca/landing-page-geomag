@@ -62,6 +62,12 @@
   &--reverse .clients-track {
     animation-direction: reverse;
     animation-duration: 52s;
+    // meia coluna (logo + gap) deslocada: as duas faixas nao formam uma grade de colunas
+    margin-left: calc(-0.5 * (152px + var(--sp-16)));
+
+    @media (max-width: 1024px) {
+      margin-left: calc(-0.5 * (136px + var(--sp-12)));
+    }
   }
 }
 

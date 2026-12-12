@@ -45,9 +45,6 @@
   <div class="slm__panel container">
     <p class="slm__layer-label s-label" aria-live="polite">
       {{ activeIdx() < layers.length ? layers[activeIdx()].label : '3D' }}
-      <span class="slm__count" aria-hidden="true"
-        >{{ activeIdx() + 1 }}/{{ layers.length + (embeddedVideo ? 1 : 0) }}</span
-      >
     </p>
     <p class="slm__desc" aria-live="polite">
       {{

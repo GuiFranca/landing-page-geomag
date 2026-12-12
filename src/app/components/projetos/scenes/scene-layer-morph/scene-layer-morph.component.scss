@@ -138,11 +138,3 @@
     }
   }
 }
-
-// contador de camada: deixa claro que o rotulo e uma etapa de uma sequencia (1/3, 2/3...)
-.slm__count {
-  margin-left: var(--sp-2);
-  padding-left: var(--sp-2);
-  border-left: 1px solid rgba(255, 255, 255, 0.3);
-  color: rgba(255, 255, 255, 0.75);
-}

@@ -63,6 +63,16 @@
     rgba(6, 14, 22, 0.55) 55%,
     rgba(6, 14, 22, 0.92) 100%
   );
+
+  // no mobile a legenda ocupa quase metade da imagem 4:3: o escuro comeca mais cedo
+  @media (max-width: 768px) {
+    background: linear-gradient(
+      180deg,
+      transparent 15%,
+      rgba(6, 14, 22, 0.7) 45%,
+      rgba(6, 14, 22, 0.94) 100%
+    );
+  }
 }
 
 .pj-mosaic__morph-row ::ng-deep .slm__panel {
