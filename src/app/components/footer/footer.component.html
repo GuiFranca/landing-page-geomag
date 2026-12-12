@@ -56,9 +56,9 @@
             <a href="mailto:cesar@geomag.live">cesar&#64;geomag.live</a>
           </li>
           <li>
-            <a href="https://wa.me/5519981837219" target="_blank" rel="noopener noreferrer"
-              >(19) 98183-7219</a
-            >
+            <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">{{
+              whatsappLabel
+            }}</a>
           </li>
           @for (link of companyLinks; track link) {
             <li>
@@ -78,7 +78,6 @@
       <span class="footer__copy"
         >© {{ currentYear }} GeoMAG Topografia e Projetos · Todos os direitos reservados</span
       >
-      <span class="footer__tagline">Design System v2.0</span>
     </div>
 
     <!-- Mobile-only compact footer -->
@@ -95,9 +94,7 @@
       </div>
 
       <div class="footer__mobile-links">
-        <a href="https://wa.me/5519981837219" target="_blank" rel="noopener noreferrer"
-          >(19) 98183-7219</a
-        >
+        <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">{{ whatsappLabel }}</a>
         <a href="mailto:cesar@geomag.live">cesar&#64;geomag.live</a>
         <a [href]="mapsUrl" target="_blank" rel="noopener noreferrer">Capivari, SP · Brasil</a>
       </div>

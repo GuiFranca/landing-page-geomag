@@ -64,10 +64,10 @@
   padding-right: var(--sp-16);
 }
 
+// caixa fixa: logos quadrados e horizontais ocupam o mesmo "cartao", o ritmo do marquee fica uniforme
 .clients-logo {
   height: 72px;
-  width: auto;
-  max-width: 180px;
+  width: 168px;
   object-fit: contain;
   flex-shrink: 0;
   padding: var(--sp-3);
@@ -123,8 +123,8 @@
   }
 
   .clients-logo {
-    height: 56px;
-    max-width: 150px;
+    height: 60px;
+    width: 140px;
   }
 }
 
@@ -140,7 +140,7 @@
 
   .clients-logo {
     height: 56px;
-    max-width: 140px;
+    width: 128px;
     padding: var(--sp-2) var(--sp-3);
   }
 }

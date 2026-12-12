@@ -53,6 +53,12 @@
 
   &__kicker {
     margin-bottom: 14px;
+    color: var(--accent-light);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+
+    &::before {
+      background: var(--accent-light);
+    }
   }
 
   &__title {
