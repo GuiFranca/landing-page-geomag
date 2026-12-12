@@ -84,12 +84,12 @@
   justify-content: center;
   margin-bottom: var(--sp-5);
 
-  img {
-    width: 30px;
-    height: 30px;
-    object-fit: contain;
-    // icones PNG de linha escura: viram linha clara para ler no painel escuro
-    filter: brightness(0) invert(0.88);
+  // icone SVG em tracado claro (currentColor) direto sobre o painel escuro
+  color: #cfe3ee;
+
+  app-service-icon {
+    width: 32px;
+    height: 32px;
   }
 }
 

@@ -1,0 +1,89 @@
+<svg
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  @switch (name()) {
+    @case ('estacao-total') {
+      <rect x="7" y="2.5" width="10" height="9" rx="1.5" />
+      <circle cx="12" cy="7" r="2.2" />
+      <path d="M10 11.5v1.5h4v-1.5M12 13l-6 8.5M12 13l6 8.5M12 13v8.5" />
+    }
+    @case ('camadas') {
+      <path d="M12 3l9 4.8-9 4.8-9-4.8z" />
+      <path d="M3 12.2l9 4.8 9-4.8" />
+      <path d="M3 16.4l9 4.8 9-4.8" />
+    }
+    @case ('gnss') {
+      <path d="M9.3 5.6a3.8 3.8 0 0 1 5.4 0" />
+      <path d="M7.2 3.5a6.8 6.8 0 0 1 9.6 0" opacity=".55" />
+      <rect x="7" y="7.5" width="10" height="3" rx="1.5" />
+      <path d="M12 10.5V22M12 16h2" />
+      <rect x="14" y="13.5" width="5" height="6" rx="1" />
+      <path d="M15.6 15.8h1.8" />
+    }
+    @case ('drone') {
+      <rect x="9" y="9" width="6" height="6" rx="1.5" />
+      <circle cx="12" cy="12" r=".9" />
+      <path d="M9.4 9.4L7 7M14.6 9.4L17 7M9.4 14.6L7 17M14.6 14.6L17 17" />
+      <circle cx="5.5" cy="5.5" r="2.5" />
+      <circle cx="18.5" cy="5.5" r="2.5" />
+      <circle cx="5.5" cy="18.5" r="2.5" />
+      <circle cx="18.5" cy="18.5" r="2.5" />
+    }
+    @case ('documento') {
+      <path d="M13 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v3.5" />
+      <path d="M14 3v5h5" />
+      <path d="M8.5 10h3M8.5 13.5h4" />
+      <circle cx="17.5" cy="17.5" r="3.8" />
+      <path d="M15.8 17.6l1.2 1.2 2.3-2.4" />
+    }
+    @case ('escavadeira') {
+      <rect x="2" y="17" width="12" height="4" rx="2" />
+      <path d="M3.5 17v-5h3.5l1.8-3.2H11V17" />
+      <path d="M8 12h3" />
+      <path d="M11 11l4.5-6 4.5 4" />
+      <path d="M20 9c-.2 2 .5 3.4 2 4.2h-3.6c-.6-1-.8-2.4-.3-3.4" />
+    }
+    @case ('obra') {
+      <path d="M6 21V3.5M3 3.5h17M6 3.5l3.5 3M16.5 3.5v4.5" />
+      <path d="M15.5 9.5a1 1 0 1 0 2 0" />
+      <path d="M4 21h4" />
+      <rect x="12" y="13" width="8" height="8" rx=".8" />
+      <path d="M14.5 16h.01M17.5 16h.01M14.5 18.5h.01M17.5 18.5h.01" />
+      <path d="M3 21h18" />
+    }
+    @case ('parcelamento') {
+      <path d="M4 5.5L19 3l2 16-15 2z" />
+      <path d="M11.3 4.3L13.2 20" stroke-dasharray="2 2.2" />
+      <path d="M12.2 12.2L20 11" stroke-dasharray="2 2.2" />
+    }
+    @case ('estudo') {
+      <rect x="3" y="3" width="13" height="13" rx="2" />
+      <path d="M6 12.5l2.8-3 2 2L14 7.5" />
+      <circle cx="16.5" cy="16.5" r="3.5" />
+      <path d="M19 19l2.5 2.5" />
+    }
+    @case ('locacao') {
+      <circle cx="5" cy="19" r="2.5" />
+      <circle cx="5" cy="19" r=".6" />
+      <circle cx="19" cy="19" r="1.6" />
+      <circle cx="19" cy="7" r="1.6" />
+      <path d="M7.5 19h9.9M19 17.4V8.6" stroke-dasharray="1.8 2" />
+      <path d="M19 5.4V2l3 1.3-3 1.3" />
+    }
+    @case ('rural') {
+      <path d="M2 21h20" />
+      <path d="M4 21v-9.5l5-4 5 4V21" />
+      <path d="M7.5 21v-4.5h3V21" />
+      <path d="M4 11.5h10" />
+      <circle cx="18.5" cy="10.5" r="3" />
+      <path d="M18.5 13.5V21" />
+    }
+  }
+</svg>
