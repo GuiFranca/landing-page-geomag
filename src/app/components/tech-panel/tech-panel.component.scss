@@ -84,12 +84,12 @@
   justify-content: center;
   margin-bottom: var(--sp-5);
 
-  // icone SVG em tracado claro (currentColor) direto sobre o painel escuro
-  color: #cfe3ee;
-
-  app-service-icon {
-    width: 32px;
-    height: 32px;
+  img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    // icones PNG de linha escura: viram linha clara para ler no painel escuro
+    filter: brightness(0) invert(0.88);
   }
 }
 
@@ -105,33 +105,6 @@
   font-size: var(--text-body-sm);
   color: #9fb6c6;
   line-height: 1.7;
-  margin-bottom: var(--sp-5);
-}
-
-.tech-item__spec {
-  margin-top: auto;
-  padding-top: var(--sp-4);
-  width: 100%;
-  border-top: 1px solid rgba(148, 197, 230, 0.14);
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: var(--sp-1) var(--sp-3);
-}
-
-.tech-item__spec-value {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1;
-  color: #8fd0e4;
-}
-
-.tech-item__spec-label {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
-  color: #9fb6c6;
 }
 
 // fecha a secao com um caminho para o contato (antes terminava nos cards)

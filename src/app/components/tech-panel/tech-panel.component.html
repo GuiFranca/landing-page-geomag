@@ -15,14 +15,10 @@
       @for (t of technologies; track t; let i = $index) {
         <div class="tech-item" appReveal [revealDelay]="(i + 1) * 0.1">
           <div class="tech-item__icon" aria-hidden="true">
-            <app-service-icon [name]="t.icon" />
+            <img [src]="t.icon" alt="" width="28" height="28" loading="lazy" decoding="async" />
           </div>
           <h3 class="tech-item__name">{{ t.name }}</h3>
           <p class="tech-item__desc">{{ t.description }}</p>
-          <p class="tech-item__spec">
-            <strong class="tech-item__spec-value">{{ t.spec.value }}</strong>
-            <span class="tech-item__spec-label">{{ t.spec.label }}</span>
-          </p>
         </div>
       }
     </div>

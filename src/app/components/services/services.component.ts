@@ -1,13 +1,12 @@
 import { Component, signal } from '@angular/core';
 
 import { RevealDirective } from '../../directives/reveal.directive';
-import { ServiceIconComponent, ServiceIconName } from '../service-icon/service-icon.component';
 
 interface Service {
   title: string;
   description: string;
   tag: string;
-  icon: ServiceIconName;
+  icon: string;
   num: string;
 }
 
@@ -16,7 +15,7 @@ interface Service {
   templateUrl: './services.component.html',
   styleUrls: ['./services.component.scss'],
   standalone: true,
-  imports: [RevealDirective, ServiceIconComponent],
+  imports: [RevealDirective],
 })
 export class ServicesComponent {
   /** No mobile so os primeiros N servicos aparecem ate o usuario pedir a lista completa. */
@@ -30,7 +29,7 @@ export class ServicesComponent {
       description:
         'Levantamentos planialtimétricos com estação total e GNSS, fornecendo dados precisos para projetos de engenharia e construção civil.',
       tag: 'Precisão',
-      icon: 'estacao-total',
+      icon: 'assets/images/services/estacao-total.png',
     },
     {
       num: '02',
@@ -38,7 +37,7 @@ export class ServicesComponent {
       description:
         'Elaboração de mapas temáticos e bases cartográficas digitais integradas a sistemas de informação geográfica para análise e planejamento territorial.',
       tag: 'SIG',
-      icon: 'camadas',
+      icon: 'assets/images/services/geologico.png',
     },
     {
       num: '03',
@@ -46,7 +45,7 @@ export class ServicesComponent {
       description:
         'Georreferenciamento de imóveis rurais e urbanos conforme normas do INCRA, com certificação e registro em cartório.',
       tag: 'INCRA',
-      icon: 'gnss',
+      icon: 'assets/images/services/rover.png',
     },
     {
       num: '04',
@@ -54,7 +53,7 @@ export class ServicesComponent {
       description:
         'Levantamentos aerofotogramétricos com drones de alta resolução para geração de ortomosaicos, MDT e modelos tridimensionais.',
       tag: 'Drone',
-      icon: 'drone',
+      icon: 'assets/images/services/drone.png',
     },
     {
       num: '05',
@@ -62,7 +61,7 @@ export class ServicesComponent {
       description:
         'Regularização de imóveis urbanos e rurais, com levantamento, memorial descritivo e acompanhamento processual junto aos órgãos competentes.',
       tag: 'Documentação',
-      icon: 'documento',
+      icon: 'assets/images/services/verificado.png',
     },
     {
       num: '06',
@@ -70,7 +69,7 @@ export class ServicesComponent {
       description:
         'Projetos de corte e aterro com cálculo de volumes, acompanhamento topográfico e controle geométrico durante toda a execução.',
       tag: 'Terraplenagem',
-      icon: 'escavadeira',
+      icon: 'assets/images/services/escavadora.png',
     },
     {
       num: '07',
@@ -78,7 +77,7 @@ export class ServicesComponent {
       description:
         'Locação de obras, controle geométrico e acompanhamento topográfico durante toda a execução do projeto de construção.',
       tag: 'Controle',
-      icon: 'obra',
+      icon: 'assets/images/services/construcao.png',
     },
     {
       num: '08',
@@ -86,7 +85,7 @@ export class ServicesComponent {
       description:
         'Parcelamento de glebas e lotes com memorial descritivo, plantas e aprovação junto aos órgãos competentes municipais e estaduais.',
       tag: 'Parcelamento',
-      icon: 'parcelamento',
+      icon: 'assets/images/services/divisao-areas.png',
     },
     {
       num: '09',
@@ -94,7 +93,7 @@ export class ServicesComponent {
       description:
         'Análise topográfica e estudos de viabilidade para empreendimentos imobiliários, industriais e de infraestrutura.',
       tag: 'Viabilidade',
-      icon: 'estudo',
+      icon: 'assets/images/services/engenheiro.png',
     },
     {
       num: '10',
@@ -102,7 +101,7 @@ export class ServicesComponent {
       description:
         'Locação de divisas, implantação de infraestrutura e demarcação de redes com precisão milimétrica em campo.',
       tag: 'Implantação',
-      icon: 'locacao',
+      icon: 'assets/images/services/locacao.png',
     },
     {
       num: '11',
@@ -110,7 +109,7 @@ export class ServicesComponent {
       description:
         'Elaboração e regularização do Cadastro Ambiental Rural conforme legislação vigente, com georreferenciamento e submissão ao SICAR.',
       tag: 'CAR',
-      icon: 'rural',
+      icon: 'assets/images/services/fazenda.png',
     },
   ];
 }
