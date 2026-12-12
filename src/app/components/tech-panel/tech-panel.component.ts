@@ -14,19 +14,19 @@ export class TechPanelComponent {
     {
       name: 'GNSS/RTK',
       description: 'Posicionamento por satélite com precisão centimétrica em tempo real.',
-      spec: '±2 cm em tempo real',
+      spec: { value: '±2 cm', label: 'em tempo real' },
       icon: 'assets/images/services/rover.png',
     },
     {
       name: 'Estação Total',
       description: 'Medição angular e de distâncias com tecnologia robótica automatizada.',
-      spec: 'Precisão angular de 1″',
+      spec: { value: '1″', label: 'de precisão angular' },
       icon: 'assets/images/services/estacao-total.png',
     },
     {
       name: 'Drones',
       description: 'Aerofotogrametria e mapeamento aéreo com câmeras de alta resolução.',
-      spec: 'Voo com correção RTK',
+      spec: { value: 'RTK', label: 'correção durante o voo' },
       icon: 'assets/images/services/drone.png',
     },
   ];

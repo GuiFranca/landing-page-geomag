@@ -38,8 +38,8 @@
 
 .clients-marquee {
   overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
   margin-top: var(--sp-12);
   // sangra ate as bordas da tela: o fade acontece na borda do viewport, nao no meio dos logos
   margin-inline: calc(50% - 50vw);
@@ -75,7 +75,7 @@
   object-fit: contain;
   flex-shrink: 0;
   filter: brightness(0) invert(1);
-  opacity: 0.72;
+  opacity: 0.85;
   transition:
     opacity var(--dur-medium) ease,
     transform var(--dur-medium) ease;
@@ -145,24 +145,40 @@
   }
 }
 
+// No celular o marquee mostrava 3 logos cortados na borda; vira uma grade estatica com todos.
 @media (max-width: 640px) {
+  .clients-marquee {
+    margin-inline: 0;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
   .clients-track {
-    animation-duration: 55s;
+    animation: none;
+    width: auto;
   }
 
   .clients-group {
-    gap: var(--sp-10);
-    padding-right: var(--sp-10);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-8) var(--sp-4);
+    padding-right: 0;
+    width: 100%;
+    justify-items: center;
+
+    &[aria-hidden='true'] {
+      display: none;
+    }
   }
 
-  // logos menores e mais juntos: cabem 3 por tela
   .clients-logo {
-    height: 32px;
-    width: 104px;
+    height: 30px;
+    width: 100%;
+    max-width: 104px;
   }
 
   .clients-logo--compact {
-    height: 44px;
+    height: 42px;
   }
 }
 

@@ -230,10 +230,16 @@ function buildChecks() {
       where: 'descricao dos cards de tecnologia no painel escuro',
     },
     {
-      label: '.tech-item__spec',
-      fg: decl(TECH, '.tech-item__spec', 'color'),
+      label: '.tech-item__spec-value',
+      fg: decl(TECH, '.tech-item__spec-value', 'color'),
       bg: lightestStop('--gradient-dark-panel'),
-      where: 'especificacao dos cards de tecnologia',
+      where: 'valor da especificacao dos cards de tecnologia',
+    },
+    {
+      label: '.tech-item__spec-label',
+      fg: decl(TECH, '.tech-item__spec-label', 'color'),
+      bg: lightestStop('--gradient-dark-panel'),
+      where: 'rotulo da especificacao dos cards de tecnologia',
     },
   ];
 }

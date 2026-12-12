@@ -19,7 +19,10 @@
           </div>
           <h3 class="tech-item__name">{{ t.name }}</h3>
           <p class="tech-item__desc">{{ t.description }}</p>
-          <p class="tech-item__spec">{{ t.spec }}</p>
+          <p class="tech-item__spec">
+            <strong class="tech-item__spec-value">{{ t.spec.value }}</strong>
+            <span class="tech-item__spec-label">{{ t.spec.label }}</span>
+          </p>
         </div>
       }
     </div>

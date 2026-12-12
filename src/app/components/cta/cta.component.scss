@@ -112,12 +112,36 @@
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   letter-spacing: 0.06em;
-  color: rgba(164, 196, 212, 0.9);
+  color: #c3d6e0;
+
+  span {
+    white-space: nowrap;
+  }
+}
+
+.cta-trust__sep {
+  margin-inline: var(--sp-2);
 }
 
 @media (max-width: 640px) {
   .cta-actions {
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
+    max-width: 340px;
+    margin-inline: auto;
+
+    .btn {
+      justify-content: center;
+    }
+  }
+
+  .cta-trust {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .cta-trust__sep {
+    display: none;
   }
 }
