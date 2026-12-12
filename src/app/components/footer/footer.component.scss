@@ -134,21 +134,17 @@
   }
 }
 
-// Mobile: mesma grade, compacta (marca em cima, Servicos | Contato lado a lado). Antes o rodape
-// virava logo + 3 linhas soltas, sem servicos e sem CREA.
+// Mobile: marca, Servicos e Contato empilhados, tudo alinhado a esquerda. Lado a lado em 390px
+// os nomes de servico quebravam em duas linhas.
 @media (max-width: 640px) {
   .footer {
     padding-top: var(--sp-10);
   }
 
   .footer__grid {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--sp-8) var(--sp-6);
+    grid-template-columns: 1fr;
+    gap: var(--sp-8);
     margin-bottom: var(--sp-8);
-  }
-
-  .footer__col--brand {
-    grid-column: 1 / -1;
   }
 
   .footer__col--tech {
@@ -159,9 +155,10 @@
     gap: 0;
 
     a {
-      // alvo de toque de ~40px
+      // alvo de toque de 44px
       display: inline-flex;
-      padding-block: var(--sp-2);
+      align-items: center;
+      min-height: 44px;
     }
   }
 
@@ -176,5 +173,17 @@
 
   .footer__copy-sep {
     display: none !important;
+  }
+
+  .footer__bottom {
+    align-items: flex-start;
+    text-align: left;
+    gap: var(--sp-2);
+  }
+
+  .footer__top {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
