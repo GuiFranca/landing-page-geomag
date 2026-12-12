@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 import { RevealDirective } from '../../directives/reveal.directive';
 
@@ -18,6 +18,10 @@ interface Service {
   imports: [RevealDirective],
 })
 export class ServicesComponent {
+  /** No mobile so os primeiros N servicos aparecem ate o usuario pedir a lista completa. */
+  readonly mobileVisible = 6;
+  readonly expanded = signal(false);
+
   services: Service[] = [
     {
       num: '01',

@@ -18,6 +18,13 @@
     color: #e4eff5;
   }
 
+  // o gradiente padrao comeca em #3a6880, escuro demais sobre o painel
+  .gradient-text {
+    background: linear-gradient(135deg, #5cb8d4 0%, #8fd0e4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
   .s-desc {
     color: #7a9fb5;
   }
