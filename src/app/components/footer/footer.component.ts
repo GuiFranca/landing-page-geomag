@@ -31,6 +31,4 @@ export class FooterComponent {
     { label: 'Estação Total', href: '#tecnologia' },
     { label: 'Drones/UAV', href: '#tecnologia' },
   ];
-
-  companyLinks = [{ label: 'Contato', href: '#contato' }];
 }

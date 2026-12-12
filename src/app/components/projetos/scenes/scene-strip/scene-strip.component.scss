@@ -1,8 +1,8 @@
 .ss {
-  padding: var(--pj-strip-padding, 80px) 0;
+  padding: var(--pj-strip-padding, 80px) 0 var(--pj-strip-padding-bottom, 96px);
 
   @media (max-width: 768px) {
-    padding: var(--pj-strip-padding-mobile, 48px) 0;
+    padding: var(--pj-strip-padding-mobile, 48px) 0 var(--pj-strip-padding-bottom-mobile, 64px);
   }
 
   &__grid {
@@ -27,8 +27,7 @@
   }
 
   &__card {
-    border-radius: 8px;
-    overflow: hidden;
+    margin: 0;
 
     @media (max-width: 560px) {
       flex: 0 0 260px;
@@ -39,13 +38,20 @@
   &__thumb {
     aspect-ratio: 4 / 3;
     overflow: hidden;
+    border-radius: var(--r-md);
 
     img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      // ortomosaicos tem cantos transparentes (borda do voo): o zoom leve tira a cunha branca
-      transform: scale(1.12);
     }
+  }
+
+  &__caption {
+    margin-top: var(--sp-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: 0.04em;
+    color: var(--color-text-secondary);
   }
 }

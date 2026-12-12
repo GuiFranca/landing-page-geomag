@@ -2,11 +2,12 @@
   <div class="container">
     <div class="ss__grid">
       @for (c of cases; track c.id) {
-        <div class="ss__card">
+        <figure class="ss__card">
           <div class="ss__thumb">
-            <img [src]="c.thumb" [alt]="c.alt" loading="lazy" />
+            <img [src]="c.thumb" [alt]="c.alt" loading="lazy" [style]="cropStyle(c.crop)" />
           </div>
-        </div>
+          <figcaption class="ss__caption">{{ c.caption }}</figcaption>
+        </figure>
       }
     </div>
   </div>

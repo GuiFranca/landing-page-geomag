@@ -82,6 +82,12 @@
     margin-bottom: 12px;
     transition: opacity 0.4s ease;
     color: var(--accent-light);
+    // chip translucido, mesmo tratamento do rotulo do banner
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: var(--r-full);
+    background: rgba(8, 20, 30, 0.6);
+    backdrop-filter: blur(6px);
 
     &::before {
       background: var(--accent-light);
@@ -110,23 +116,25 @@
 
   &__dot {
     width: 28px;
-    height: 4px;
+    // barra visivel de 4px, area de toque de 24px: o padding vertical fica fora do fundo
+    height: 24px;
+    padding: 10px 0;
+    background-clip: content-box;
     border-radius: 2px;
-    background: rgba(255, 255, 255, 0.28);
+    background-color: rgba(255, 255, 255, 0.4);
     border: none;
     cursor: pointer;
     transition:
       background 0.3s,
       width 0.3s;
-    padding: 0;
 
     &--active {
-      background: var(--accent);
+      background-color: var(--accent);
       width: 40px;
     }
 
     &:hover:not(.slm__dot--active) {
-      background: rgba(255, 255, 255, 0.6);
+      background-color: rgba(255, 255, 255, 0.6);
     }
   }
 }

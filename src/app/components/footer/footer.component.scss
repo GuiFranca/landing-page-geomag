@@ -37,7 +37,8 @@
 .footer__col-ttl {
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  color: var(--color-text-muted);
+  font-weight: 700;
+  color: var(--color-text-secondary);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   margin-bottom: var(--sp-5);
@@ -75,25 +76,43 @@
   text-wrap: balance;
 }
 
-.footer__address {
+.footer__top {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+  transition: color var(--dur-fast);
+
+  &:hover {
+    color: var(--brand-400);
+  }
+}
+
+// Icones de linha (mascara SVG pintada com a cor do texto) para e-mail, telefone e endereco
+.footer__contact {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
 
-  // pino em SVG (mascara pinta com a cor do texto) no lugar do emoji, que destoava dos icones de linha
   &::before {
     content: '';
-    width: 0.85em;
-    height: 0.85em;
+    width: 0.95em;
+    height: 0.95em;
     flex-shrink: 0;
     background-color: currentColor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E")
-      center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
   }
-}
 
-.footer__mobile {
-  display: none;
+  &--mail {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 6-10 7L2 6'/%3E%3C/svg%3E");
+  }
+
+  &--phone {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z'/%3E%3C/svg%3E");
+  }
+
+  &--pin {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E");
+  }
 }
 
 // Responsive
@@ -115,46 +134,47 @@
   }
 }
 
+// Mobile: mesma grade, compacta (marca em cima, Servicos | Contato lado a lado). Antes o rodape
+// virava logo + 3 linhas soltas, sem servicos e sem CREA.
 @media (max-width: 640px) {
-  .footer__grid,
-  .footer__bottom {
+  .footer {
+    padding-top: var(--sp-10);
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-8) var(--sp-6);
+    margin-bottom: var(--sp-8);
+  }
+
+  .footer__col--brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer__col--tech {
     display: none;
   }
 
-  .footer__mobile {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--sp-5);
-    padding: var(--sp-8) 0 var(--sp-6);
-    text-align: center;
-
-    .footer__logo img {
-      height: 24px;
-    }
-  }
-
-  .footer__mobile-links {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-3);
+  .footer__links {
+    gap: 0;
 
     a {
-      // alvo de toque de ~44px no mobile
+      // alvo de toque de ~40px
+      display: inline-flex;
       padding-block: var(--sp-2);
-      font-size: var(--text-body-sm);
-      color: var(--color-text-secondary);
-      transition: color var(--dur-fast);
-
-      &:hover {
-        color: var(--brand-400);
-      }
     }
   }
 
-  .footer__mobile .footer__copy {
-    font-family: var(--font-mono);
-    font-size: var(--text-caption);
-    color: var(--color-text-muted);
+  .footer__col-ttl {
+    margin-bottom: var(--sp-2);
+  }
+
+  // copyright em duas linhas deliberadas, sem o "·" pendurado no inicio da segunda
+  .footer__copy > span {
+    display: block;
+  }
+
+  .footer__copy-sep {
+    display: none !important;
   }
 }
