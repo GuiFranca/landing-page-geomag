@@ -14,7 +14,8 @@ function Convert-Asset {
         [string]$Destination,
         [int]$MaxWidth,
         [int]$MaxHeight = 0,
-        [int]$Quality
+        [int]$Quality,
+        [switch]$Trim
     )
     if (-not (Test-Path $Source)) {
         Write-Warning "ausente: $Source"
@@ -22,7 +23,10 @@ function Convert-Asset {
     }
     $geometry = if ($MaxHeight -gt 0) { "$($MaxWidth)x$($MaxHeight)>" } else { "$($MaxWidth)x>" }
     $before = (Get-Item $Source).Length
-    & magick $Source -resize $geometry -quality $Quality -define webp:method=6 $Destination
+    # -trim remove a margem vazia do arquivo original: sem isso logos com muito respiro
+    # (longitude, solve, vec...) ficam minusculos dentro da caixa fixa do marquee.
+    $trimArgs = if ($Trim) { @('-fuzz', '8%', '-trim', '+repage') } else { @() }
+    & magick $Source @trimArgs -resize $geometry -quality $Quality -define webp:method=6 $Destination
     if ($LASTEXITCODE -ne 0) { throw "magick falhou em $Source" }
     $after = (Get-Item $Destination).Length
     $pct = [math]::Round((1 - $after / $before) * 100)
@@ -46,7 +50,7 @@ Get-ChildItem -Path $clientes -File |
         $source = $files | Where-Object { $_.Extension -ne '.webp' } | Select-Object -First 1
         if (-not $source) { $source = $files | Select-Object -First 1 }
         $dest = Join-Path $clientes ($baseName + '.webp')
-        Convert-Asset -Source $source.FullName -Destination $dest -MaxWidth 360 -MaxHeight 144 -Quality 86
+        Convert-Asset -Source $source.FullName -Destination $dest -MaxWidth 360 -MaxHeight 144 -Quality 86 -Trim
     }
 
 Write-Host "`n== Logo do header (392px, 2x dos 196px exibidos) ==" -ForegroundColor Cyan

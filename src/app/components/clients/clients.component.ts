@@ -5,6 +5,8 @@ import { RevealDirective } from '../../directives/reveal.directive';
 interface Client {
   name: string;
   logo: string;
+  /** Logo com letreiro claro: precisa de fundo escuro para aparecer. */
+  dark?: boolean;
 }
 
 @Component({
@@ -30,7 +32,7 @@ export class ClientsComponent {
     { name: 'Granja Lobo', logo: 'assets/images/clientes/granja-lobo.webp' },
     { name: 'Longitude', logo: 'assets/images/clientes/longitude.webp' },
     { name: 'Martiterra Urbanização', logo: 'assets/images/clientes/martiterra.webp' },
-    { name: 'Pet Food Solution', logo: 'assets/images/clientes/pet-food.webp' },
+    { name: 'Pet Food Solution', logo: 'assets/images/clientes/pet-food.webp', dark: true },
     { name: 'Prefeitura de Capivari', logo: 'assets/images/clientes/prefeitura-capivari.webp' },
     { name: 'Projesan', logo: 'assets/images/clientes/projesan.webp' },
     { name: 'São Carlos', logo: 'assets/images/clientes/sao-carlos.webp' },

@@ -57,6 +57,8 @@
     grid-template-columns: repeat(3, 1fr);
     height: 54vh;
     gap: 3px;
+    // o vao entre as fotos aparece como linha escura, nao como costura branca
+    background: #0a1a26;
 
     @media (max-width: 768px) {
       grid-template-columns: 1fr;
@@ -86,4 +88,9 @@
 .pj-mosaic__morph-row ::ng-deep .slm {
   height: 100%;
   margin-bottom: 0;
+}
+
+// mesma razao do scene-strip: esconde a borda transparente dos ortomosaicos
+.pj-mosaic__morph-row ::ng-deep .slm__layer {
+  transform: scale(1.06);
 }

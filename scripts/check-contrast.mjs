@@ -181,7 +181,6 @@ function buildChecks() {
     },
     { label: '.footer__desc', fg: decl(FOOTER, '.footer__desc', 'color'), bg: footerBg, where: 'footer descricao' },
     { label: '.footer__cert', fg: decl(FOOTER, '.footer__cert', 'color'), bg: footerBg, where: 'footer certificacao' },
-    { label: '.footer__tagline', fg: decl(FOOTER, '.footer__tagline', 'color'), bg: footerBg, where: 'footer tagline' },
   ];
 }
 

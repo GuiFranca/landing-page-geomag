@@ -41,6 +41,8 @@
   mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
   margin-top: var(--sp-12);
+  // sangra ate as bordas da tela: o fade acontece na borda do viewport, nao no meio dos logos
+  margin-inline: calc(50% - 50vw);
   position: relative;
 }
 
@@ -76,6 +78,10 @@
   transition:
     transform var(--dur-medium) ease,
     box-shadow var(--dur-medium) ease;
+
+  &--dark {
+    background: var(--brand-800);
+  }
 
   &:hover {
     transform: scale(1.08);
