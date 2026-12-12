@@ -57,7 +57,7 @@
   flex-direction: column;
   align-items: flex-start;
   padding: var(--sp-8);
-  border: 1px solid rgba(148, 197, 230, 0.16);
+  border: 1px solid rgba(148, 197, 230, 0.22);
   border-radius: var(--r-xl);
   background: rgba(255, 255, 255, 0.035);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -132,6 +132,35 @@
   font-size: 0.8125rem;
   letter-spacing: 0.04em;
   color: #9fb6c6;
+}
+
+// fecha a secao com um caminho para o contato (antes terminava nos cards)
+.tech-cta {
+  position: relative;
+  margin-top: var(--sp-10);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  color: #c3d6e0;
+  font-size: var(--text-body);
+}
+
+.tech-cta__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #8fd0e4;
+  transition: gap var(--dur-fast) var(--ease-out);
+
+  &:hover {
+    gap: var(--sp-3);
+    color: #b5e2f0;
+  }
 }
 
 @media (max-width: 1024px) {

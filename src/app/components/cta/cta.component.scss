@@ -114,8 +114,20 @@
   letter-spacing: 0.06em;
   color: #c3d6e0;
 
-  span {
+  span,
+  a {
     white-space: nowrap;
+  }
+}
+
+.cta-trust__phone {
+  color: #e4eff5;
+  text-decoration: underline;
+  text-decoration-color: rgba(228, 239, 245, 0.4);
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-color: currentColor;
   }
 }
 

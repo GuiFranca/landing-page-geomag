@@ -488,6 +488,8 @@
 
   .hero__sub {
     max-width: 100%;
+    // centralizado em 5 linhas, "pretty" deixava "e agronegocio." sozinho na ultima
+    text-wrap: balance;
   }
 
   .hero__stats,

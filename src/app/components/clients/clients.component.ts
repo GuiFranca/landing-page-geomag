@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 
 import { RevealDirective } from '../../directives/reveal.directive';
 
@@ -22,7 +23,7 @@ interface Client {
   templateUrl: './clients.component.html',
   styleUrls: ['./clients.component.scss'],
   standalone: true,
-  imports: [RevealDirective],
+  imports: [RevealDirective, NgTemplateOutlet],
 })
 export class ClientsComponent {
   tooltipText = '';
@@ -56,6 +57,12 @@ export class ClientsComponent {
     { name: 'Vettor', logo: 'assets/images/clientes/vettor.webp' },
     { name: 'Zorzi', logo: 'assets/images/clientes/zorzi.webp' },
     { name: 'Zuin Empreendimentos', logo: 'assets/images/clientes/zuin.webp', compact: true },
+  ];
+
+  /** Desktop: duas faixas em sentidos opostos (uma faixa so deixava a secao rala). */
+  readonly rows: Client[][] = [
+    this.clients.slice(0, Math.ceil(this.clients.length / 2)),
+    this.clients.slice(Math.ceil(this.clients.length / 2)),
   ];
 
   showTooltip(event: MouseEvent, name: string): void {
