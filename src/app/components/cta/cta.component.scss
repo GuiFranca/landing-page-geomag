@@ -95,14 +95,24 @@
 .btn--cta-outline {
   background: transparent;
   color: #e4eff5;
-  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  // 0.3 lia como botao desabilitado ao lado do primario branco
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
   font-family: var(--font-display);
   font-weight: 600;
 
   &:hover {
     background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.5);
+    border-color: rgba(255, 255, 255, 0.75);
   }
+}
+
+.cta-trust {
+  position: relative;
+  margin-top: var(--sp-6);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  letter-spacing: 0.06em;
+  color: rgba(164, 196, 212, 0.9);
 }
 
 @media (max-width: 640px) {

@@ -61,7 +61,7 @@ export class ServicesComponent {
     },
     {
       num: '06',
-      title: 'Proj. e Acomp. de Terraplanagem',
+      title: 'Projeto e Acompanhamento de Terraplenagem',
       description:
         'Projetos de corte e aterro com cálculo de volumes, acompanhamento topográfico e controle geométrico durante toda a execução.',
       tag: 'Terraplenagem',
