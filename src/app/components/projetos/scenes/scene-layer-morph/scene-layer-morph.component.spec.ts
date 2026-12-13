@@ -49,12 +49,23 @@ describe('SceneLayerMorphComponent', () => {
   });
 
   it('swipe esquerdo avanca para proxima layer', () => {
+    // o swipe so troca layer fora do mobile; a janela do Karma headless pode ser estreita
+    component.isMobile = false;
     component.onTouchStart({ touches: [{ clientX: 200 }] } as unknown as TouchEvent);
     component.onTouchEnd({ changedTouches: [{ clientX: 100 }] } as unknown as TouchEvent);
     expect(component.activeIdx()).toBe(1);
   });
 
+  it('no mobile o swipe nao troca a layer (o gesto rola o carrossel)', () => {
+    component.isMobile = true;
+    component.onTouchStart({ touches: [{ clientX: 200 }] } as unknown as TouchEvent);
+    component.onTouchEnd({ changedTouches: [{ clientX: 100 }] } as unknown as TouchEvent);
+    expect(component.activeIdx()).toBe(0);
+  });
+
   it('swipe direito volta para layer anterior', () => {
+    // o swipe so troca layer fora do mobile; a janela do Karma headless pode ser estreita
+    component.isMobile = false;
     component.setActive(2);
     component.onTouchStart({ touches: [{ clientX: 100 }] } as unknown as TouchEvent);
     component.onTouchEnd({ changedTouches: [{ clientX: 220 }] } as unknown as TouchEvent);

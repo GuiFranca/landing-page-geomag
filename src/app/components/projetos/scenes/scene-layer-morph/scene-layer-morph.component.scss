@@ -116,9 +116,9 @@
 
   &__dot {
     width: 28px;
-    // barra visivel de 4px, area de toque de 24px: o padding vertical fica fora do fundo
-    height: 24px;
-    padding: 10px 0;
+    // barra visivel de 4px, area de toque de 44px: o padding vertical fica fora do fundo
+    height: 44px;
+    padding: 20px 0;
     background-clip: content-box;
     border-radius: 2px;
     background-color: rgba(255, 255, 255, 0.4);

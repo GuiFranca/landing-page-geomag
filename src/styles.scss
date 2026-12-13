@@ -321,6 +321,11 @@ a {
   position: relative;
   padding: var(--sp-32) 0;
   overflow: hidden;
+
+  // 128px de respiro antes de cada rotulo ocupava 1/6 da tela do celular
+  @media (max-width: 640px) {
+    padding: var(--sp-20) 0;
+  }
 }
 
 /* ---- Section Headers ---- */

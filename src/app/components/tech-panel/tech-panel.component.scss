@@ -1,5 +1,6 @@
 .dark-panel {
   // sem dados extras nos cards a secao ficou curta: menos respiro embaixo que o padrao .section
+  padding-top: var(--sp-24);
   padding-bottom: var(--sp-20);
   background: var(--gradient-dark-panel);
   color: #e4eff5;
@@ -98,7 +99,7 @@
 
 .tech-item__name {
   font-family: var(--font-display);
-  font-size: var(--text-h5);
+  font-size: 1.3rem;
   font-weight: 600;
   color: #e4eff5;
   margin-bottom: var(--sp-2);
@@ -156,6 +157,7 @@
 
 @media (max-width: 640px) {
   .dark-panel {
+    padding-top: var(--sp-20);
     padding-bottom: var(--sp-16);
   }
 

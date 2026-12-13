@@ -142,7 +142,8 @@
   gap: var(--sp-3);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  color: var(--accent);
+  // accent (#2e8fb0) dava ~3.4:1 no fundo claro; accent-dark passa de 4.5:1
+  color: var(--accent-dark);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   margin-bottom: var(--sp-6);

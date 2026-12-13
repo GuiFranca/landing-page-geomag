@@ -72,7 +72,7 @@ export class ClientsComponent {
       compact: true,
       scale: 1.28,
     },
-    { name: 'TPF Engenharia', logo: 'assets/images/clientes/tpf.webp', scale: 1.3 },
+    { name: 'TPF Engenharia', logo: 'assets/images/clientes/tpf.webp', scale: 1.45 },
     { name: 'VEC', logo: 'assets/images/clientes/vec.webp', knockout: true, scale: 0.91 },
     { name: 'Vettor', logo: 'assets/images/clientes/vettor.webp', scale: 1.1 },
     { name: 'Zorzi', logo: 'assets/images/clientes/zorzi.webp', scale: 1.3 },
