@@ -70,6 +70,11 @@
   gap: var(--sp-4);
   flex-wrap: wrap;
   position: relative;
+
+  .btn {
+    min-width: 260px;
+    justify-content: center;
+  }
 }
 
 .btn--cta-primary {
@@ -110,9 +115,9 @@
   position: relative;
   margin-top: var(--sp-6);
   font-family: var(--font-mono);
-  font-size: var(--text-caption);
+  font-size: 0.8125rem;
   letter-spacing: 0.06em;
-  color: #c3d6e0;
+  color: #d7e4eb;
 
   span,
   a {
@@ -121,6 +126,10 @@
 }
 
 .cta-trust__phone {
+  // area de toque de 44px sem mudar a altura da linha
+  display: inline-block;
+  padding-block: 12px;
+  margin-block: -12px;
   color: #e4eff5;
   text-decoration: underline;
   text-decoration-color: rgba(228, 239, 245, 0.4);

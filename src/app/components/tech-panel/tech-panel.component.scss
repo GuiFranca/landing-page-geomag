@@ -1,4 +1,6 @@
 .dark-panel {
+  // sem dados extras nos cards a secao ficou curta: menos respiro embaixo que o padrao .section
+  padding-bottom: var(--sp-20);
   background: var(--gradient-dark-panel);
   color: #e4eff5;
   position: relative;
@@ -26,7 +28,8 @@
   }
 
   .s-desc {
-    color: #7a9fb5;
+    // #7a9fb5 lia apagado no painel escuro
+    color: #a9bccb;
   }
 
   .s-label {
@@ -57,9 +60,9 @@
   flex-direction: column;
   align-items: flex-start;
   padding: var(--sp-8);
-  border: 1px solid rgba(148, 197, 230, 0.22);
+  border: 1px solid rgba(148, 197, 230, 0.3);
   border-radius: var(--r-xl);
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(255, 255, 255, 0.045);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   transition:
     border-color var(--dur-medium),
@@ -120,19 +123,28 @@
 }
 
 .tech-cta__link {
+  // botao de contorno claro: antes era so texto e passava despercebido
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
   min-height: 44px;
+  padding: var(--sp-2) var(--sp-5);
+  border: 1.5px solid rgba(143, 208, 228, 0.55);
+  border-radius: var(--r-full);
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: 0.02em;
   color: #8fd0e4;
-  transition: gap var(--dur-fast) var(--ease-out);
+  transition:
+    gap var(--dur-fast) var(--ease-out),
+    background var(--dur-fast),
+    border-color var(--dur-fast);
 
   &:hover {
     gap: var(--sp-3);
     color: #b5e2f0;
+    border-color: #8fd0e4;
+    background: rgba(143, 208, 228, 0.08);
   }
 }
 
@@ -143,7 +155,39 @@
 }
 
 @media (max-width: 640px) {
+  .dark-panel {
+    padding-bottom: var(--sp-16);
+  }
+
   .tech-grid {
     grid-template-columns: 1fr;
+    gap: var(--sp-3);
+    margin-top: var(--sp-8);
+  }
+
+  // card em linha (icone a esquerda, nome e descricao a direita): antes cada card tinha ~220px
+  // de altura para duas linhas de texto
+  .tech-item {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: var(--sp-4);
+    row-gap: var(--sp-1);
+    align-items: start;
+    padding: var(--sp-5);
+  }
+
+  .tech-item__icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0;
+    grid-row: span 2;
+  }
+
+  .tech-item__name {
+    margin-bottom: 0;
+  }
+
+  .tech-cta {
+    margin-top: var(--sp-8);
   }
 }

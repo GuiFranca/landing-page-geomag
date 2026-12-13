@@ -64,7 +64,8 @@
   right: var(--sp-6);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  color: var(--color-border-strong);
+  // numeracao legivel (border-strong dava ~1.5:1)
+  color: #5f8298;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -84,8 +85,8 @@
     box-shadow var(--dur-medium);
 
   img {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     object-fit: contain;
     filter: invert(45%) sepia(40%) saturate(600%) hue-rotate(170deg) brightness(90%);
     transition: filter var(--dur-medium);

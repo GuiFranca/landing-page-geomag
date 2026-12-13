@@ -6,7 +6,7 @@
 
 .footer__grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
   gap: var(--sp-12);
   margin-bottom: var(--sp-12);
 }
@@ -29,7 +29,7 @@
 
 .footer__cert {
   font-family: var(--font-mono);
-  font-size: var(--text-label);
+  font-size: 0.8125rem;
   color: var(--color-text-muted);
   line-height: 1.9;
 }
@@ -71,14 +71,14 @@
 
 .footer__copy {
   font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
   text-wrap: balance;
 }
 
 .footer__top {
   font-family: var(--font-mono);
-  font-size: var(--text-caption);
+  font-size: 0.8125rem;
   color: var(--color-text-secondary);
   transition: color var(--dur-fast);
 

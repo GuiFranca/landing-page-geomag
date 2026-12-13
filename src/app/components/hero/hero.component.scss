@@ -204,7 +204,8 @@
 
 // borda global do outline (0.25) some sobre o fundo claro do hero ao lado do primario
 .hero__actions .btn--outline {
-  border-color: rgba(74, 128, 164, 0.5);
+  // borda >= 3:1 sobre o fundo claro (antes 0.5 de alpha, ~2:1)
+  border-color: var(--brand-400);
   background: rgba(255, 255, 255, 0.45);
 
   &:hover {

@@ -1,4 +1,5 @@
 .dark-panel {
+  padding-bottom: var(--sp-20);
   background: var(--gradient-dark-panel);
   color: #e4eff5;
   position: relative;
@@ -26,7 +27,7 @@
   }
 
   .s-desc {
-    color: #7a9fb5;
+    color: #a9bccb;
   }
 
   .s-label {
@@ -49,11 +50,13 @@
   margin-inline: calc(50% - 50vw);
   display: flex;
   flex-direction: column;
-  gap: var(--sp-10);
+  gap: var(--sp-4);
 }
 
 .clients-marquee {
   overflow: hidden;
+  // folga vertical: logos com escala otica > 1 passam da altura da faixa e eram cortados
+  padding-block: var(--sp-3);
   mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
   position: relative;
@@ -106,6 +109,8 @@
   flex-shrink: 0;
   filter: brightness(0) invert(1);
   opacity: 0.85;
+  // equaliza o peso otico entre logos (fator por logo no componente)
+  scale: var(--logo-scale, 1);
   transition:
     opacity var(--dur-medium) ease,
     transform var(--dur-medium) ease;
@@ -194,6 +199,8 @@
     height: 30px;
     width: 100%;
     max-width: 104px;
+    // celula da grade e estreita: o ajuste otico cresce menos para nao encostar no vizinho
+    scale: min(var(--logo-scale, 1), 1.12);
   }
 
   .clients-logo--compact {
