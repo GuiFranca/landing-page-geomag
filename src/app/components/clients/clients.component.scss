@@ -196,11 +196,11 @@
   }
 
   .clients-logo {
-    height: 30px;
+    height: 32px;
+    // a celula (~98px) limita a largura: escala > 1 fazia logos largos (Vettor, Zorzi)
+    // passarem da coluna e da margem. No mobile o ajuste otico so reduz.
     width: 100%;
-    max-width: 104px;
-    // celula da grade e estreita: o ajuste otico cresce menos para nao encostar no vizinho
-    scale: min(var(--logo-scale, 1), 1.12);
+    scale: min(var(--logo-scale, 1), 1);
   }
 
   .clients-logo--compact {
