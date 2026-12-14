@@ -199,8 +199,16 @@
   align-items: center;
   gap: var(--sp-4);
   flex-wrap: wrap;
-  margin-bottom: var(--sp-12);
+  margin-bottom: var(--sp-5);
   animation: fadeUp var(--dur-slow) var(--ease-out) 0.65s both;
+}
+
+.hero__trust {
+  margin-bottom: var(--sp-10);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  animation: fadeUp var(--dur-slow) var(--ease-out) 0.72s both;
 }
 
 // borda global do outline (0.25) some sobre o fundo claro do hero ao lado do primario

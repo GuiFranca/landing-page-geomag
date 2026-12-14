@@ -25,10 +25,4 @@ export class FooterComponent {
     { label: 'Topografia para Obras', href: '#servicos' },
     { label: 'Regularização de Imóvel', href: '#servicos' },
   ];
-
-  techLinks = [
-    { label: 'GNSS RTK', href: '#tecnologia' },
-    { label: 'Estação Total', href: '#tecnologia' },
-    { label: 'Drones/UAV', href: '#tecnologia' },
-  ];
 }

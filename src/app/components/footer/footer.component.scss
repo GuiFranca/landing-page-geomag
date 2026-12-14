@@ -6,7 +6,8 @@
 
 .footer__grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  // marca, Servicos e Contato (a coluna Tecnologia repetia a secao de Tecnologia)
+  grid-template-columns: 1.5fr 1fr 1fr;
   gap: var(--sp-12);
   margin-bottom: var(--sp-12);
 }
@@ -58,6 +59,11 @@
     &:hover {
       color: var(--brand-400);
     }
+  }
+
+  .footer__more {
+    font-weight: 600;
+    color: var(--brand-500);
   }
 }
 
@@ -123,6 +129,10 @@
   .footer__grid {
     grid-template-columns: 1fr 1fr;
   }
+
+  .footer__col--brand {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 768px) {
@@ -148,10 +158,6 @@
     grid-template-columns: 1fr;
     gap: var(--sp-8);
     margin-bottom: var(--sp-8);
-  }
-
-  .footer__col--tech {
-    display: none;
   }
 
   .footer__links {

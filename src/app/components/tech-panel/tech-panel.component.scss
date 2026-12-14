@@ -42,25 +42,38 @@
   }
 }
 
+.tech-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-areas:
+    'head cards'
+    'cta cards';
+  grid-template-rows: auto 1fr;
+  column-gap: var(--sp-16);
+}
+
 .tech-header {
-  margin-bottom: var(--sp-4);
+  grid-area: head;
   position: relative;
 }
 
 .tech-grid {
+  grid-area: cards;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--sp-4);
-  margin-top: var(--sp-12);
+  grid-template-columns: 1fr;
+  gap: var(--sp-3);
   position: relative;
 }
 
+// card em linha: icone a esquerda, nome e descricao a direita
 .tech-item {
-  // alinhado a esquerda, no mesmo eixo do cabecalho da secao
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: var(--sp-8);
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  column-gap: var(--sp-5);
+  row-gap: var(--sp-1);
+  align-items: start;
+  padding: var(--sp-6);
   border: 1px solid rgba(148, 197, 230, 0.3);
   border-radius: var(--r-xl);
   background: rgba(255, 255, 255, 0.045);
@@ -72,12 +85,13 @@
 
   &:hover {
     border-color: rgba(74, 128, 164, 0.4);
-    transform: translateY(-3px);
+    transform: translateX(3px);
     background: rgba(74, 128, 164, 0.07);
   }
 }
 
 .tech-item__icon {
+  grid-row: span 2;
   width: 52px;
   height: 52px;
   border-radius: var(--r-lg);
@@ -86,7 +100,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: var(--sp-5);
 
   img {
     width: 30px;
@@ -102,7 +115,7 @@
   font-size: 1.3rem;
   font-weight: 600;
   color: #e4eff5;
-  margin-bottom: var(--sp-2);
+  line-height: 1.3;
 }
 
 .tech-item__desc {
@@ -113,8 +126,10 @@
 
 // fecha a secao com um caminho para o contato (antes terminava nos cards)
 .tech-cta {
+  grid-area: cta;
+  align-self: start;
   position: relative;
-  margin-top: var(--sp-10);
+  margin-top: var(--sp-8);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -150,8 +165,17 @@
 }
 
 @media (max-width: 1024px) {
+  .tech-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'head'
+      'cards'
+      'cta';
+    grid-template-rows: auto;
+  }
+
   .tech-grid {
-    grid-template-columns: repeat(2, 1fr);
+    margin-top: var(--sp-10);
   }
 }
 
@@ -162,34 +186,17 @@
   }
 
   .tech-grid {
-    grid-template-columns: 1fr;
-    gap: var(--sp-3);
     margin-top: var(--sp-8);
   }
 
-  // card em linha (icone a esquerda, nome e descricao a direita): antes cada card tinha ~220px
-  // de altura para duas linhas de texto
   .tech-item {
-    display: grid;
     grid-template-columns: 44px 1fr;
     column-gap: var(--sp-4);
-    row-gap: var(--sp-1);
-    align-items: start;
     padding: var(--sp-5);
   }
 
   .tech-item__icon {
     width: 44px;
     height: 44px;
-    margin-bottom: 0;
-    grid-row: span 2;
-  }
-
-  .tech-item__name {
-    margin-bottom: 0;
-  }
-
-  .tech-cta {
-    margin-top: var(--sp-8);
   }
 }

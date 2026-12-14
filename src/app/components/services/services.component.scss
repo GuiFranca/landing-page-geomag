@@ -24,7 +24,6 @@
   border-radius: var(--r-xl);
   padding: var(--sp-8);
   overflow: hidden;
-  // coluna flexivel: a tag vai para o pe do card e fica na mesma altura em toda a linha
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -56,18 +55,6 @@
       transform: scaleX(1);
     }
   }
-}
-
-.feat-card__num {
-  position: absolute;
-  top: var(--sp-5);
-  right: var(--sp-6);
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  // numeracao legivel (border-strong dava ~1.5:1)
-  color: #5f8298;
-  font-weight: 700;
-  letter-spacing: 0.04em;
 }
 
 .feat-card__icon {
@@ -115,7 +102,7 @@
   font-size: var(--text-body-sm);
   color: var(--color-text-secondary);
   line-height: 1.78;
-  margin-bottom: var(--sp-5);
+  margin-bottom: 0;
 }
 
 // card de fechamento da grade: leva quem nao achou o servico para o contato
@@ -158,20 +145,6 @@
   transform: translateX(4px);
 }
 
-.feat-card__tag {
-  display: inline-block;
-  margin-top: auto;
-  padding: 3px var(--sp-3);
-  background: rgba(74, 128, 164, 0.08);
-  border: 1px solid rgba(74, 128, 164, 0.2);
-  border-radius: var(--r-full);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  color: var(--brand-500);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 @media (max-width: 1024px) {
   .features-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -205,11 +178,6 @@
     width: 40px;
     height: 40px;
     margin-bottom: 0;
-  }
-
-  .feat-card__num,
-  .feat-card__tag {
-    display: none;
   }
 
   .feat-card__title {

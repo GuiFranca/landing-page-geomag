@@ -57,9 +57,10 @@
 
 .cta-sub {
   font-size: var(--text-body-lg);
-  color: rgba(164, 196, 212, 0.9);
+  // mais claro: o tom anterior ficava em ~4:1 sobre o azul-ardosia
+  color: #c9dbe5;
   margin: 0 auto var(--sp-10);
-  max-width: 480px;
+  max-width: 540px;
   line-height: 1.75;
   position: relative;
 }

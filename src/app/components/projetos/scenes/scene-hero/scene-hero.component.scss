@@ -68,7 +68,8 @@
   &__title {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    // escala de h3: maior que o titulo da secao, competia com "Do voo a planta tecnica."
+    font-size: var(--text-h3);
     line-height: 1.05;
     letter-spacing: -0.02em;
     color: #fff;

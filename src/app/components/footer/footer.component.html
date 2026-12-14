@@ -30,18 +30,10 @@
               <a [href]="link.href">{{ link.label }}</a>
             </li>
           }
-        </ul>
-      </div>
-
-      <!-- Technology Column (some no mobile: os links levam a mesma secao) -->
-      <div class="footer__col--tech">
-        <div class="footer__col-ttl">Tecnologia</div>
-        <ul class="footer__links">
-          @for (link of techLinks; track link) {
-            <li>
-              <a [href]="link.href">{{ link.label }}</a>
-            </li>
-          }
+          <!-- a lista mostra 5 dos 11 servicos: o link deixa claro que ha mais -->
+          <li>
+            <a href="#servicos" class="footer__more">Ver todos os serviços →</a>
+          </li>
         </ul>
       </div>
 
