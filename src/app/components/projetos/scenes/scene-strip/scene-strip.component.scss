@@ -51,9 +51,9 @@
 
   &__caption {
     margin-top: var(--sp-3);
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    letter-spacing: 0.04em;
+    // fonte do texto corrido: em mono pequeno as legendas liam como rodape tecnico
+    font-size: 0.9375rem;
+    font-weight: 500;
     color: var(--color-text-secondary);
   }
 }

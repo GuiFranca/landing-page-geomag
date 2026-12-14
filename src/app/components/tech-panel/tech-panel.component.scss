@@ -45,7 +45,7 @@
 .tech-layout {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   grid-template-areas:
     'head cards'
     'cta cards';
@@ -145,12 +145,14 @@
   gap: var(--sp-2);
   min-height: 44px;
   padding: var(--sp-2) var(--sp-5);
-  border: 1.5px solid rgba(143, 208, 228, 0.55);
+  // preenchido: o contorno passava despercebido no painel escuro
+  border: 1.5px solid #8fd0e4;
   border-radius: var(--r-full);
+  background: #8fd0e4;
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: #8fd0e4;
+  color: #0a1a26;
   transition:
     gap var(--dur-fast) var(--ease-out),
     background var(--dur-fast),
@@ -158,9 +160,9 @@
 
   &:hover {
     gap: var(--sp-3);
-    color: #b5e2f0;
-    border-color: #8fd0e4;
-    background: rgba(143, 208, 228, 0.08);
+    color: #0a1a26;
+    border-color: #b5e2f0;
+    background: #b5e2f0;
   }
 }
 

@@ -186,9 +186,9 @@
 .hero__sub {
   font-size: var(--text-body-lg);
   font-weight: 300;
-  line-height: 1.8;
+  line-height: 1.7;
   color: var(--color-text-secondary);
-  max-width: 440px;
+  max-width: 500px;
   text-wrap: pretty;
   margin-bottom: var(--sp-10);
   animation: fadeUp var(--dur-slow) var(--ease-out) 0.5s both;
@@ -522,9 +522,8 @@
     gap: var(--sp-6);
   }
 
-  // as cantoneiras de baixo caem em cima da linha de numeros no mobile
-  .hcorner-bl,
-  .hcorner-br {
+  // cantoneiras no mobile: as de baixo caem nos numeros, as de cima apertam o rotulo
+  .hcorner {
     display: none;
   }
 

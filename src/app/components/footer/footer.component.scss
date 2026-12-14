@@ -50,7 +50,7 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: var(--sp-3);
+  gap: var(--sp-2);
 
   a {
     font-size: var(--text-body-sm);
@@ -98,6 +98,11 @@
 }
 
 // Icones de linha (mascara SVG pintada com a cor do texto) para e-mail, telefone e endereco
+// cor da marca: e-mail e WhatsApp pareciam texto comum, nao links
+.footer__links .footer__contact {
+  color: var(--brand-500);
+}
+
 .footer__contact {
   display: inline-flex;
   align-items: center;

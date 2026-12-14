@@ -6,8 +6,9 @@
 
   --pj-strip-padding: 32px;
   --pj-strip-padding-mobile: 24px;
-  --pj-strip-padding-bottom: var(--sp-24);
-  --pj-strip-padding-bottom-mobile: var(--sp-16);
+  // o respiro final fica com o .pj-cta, logo abaixo da faixa
+  --pj-strip-padding-bottom: var(--sp-8);
+  --pj-strip-padding-bottom-mobile: var(--sp-6);
 }
 
 .pj-section__inner {
@@ -19,6 +20,26 @@
   @media (max-width: 768px) {
     padding-top: var(--sp-20);
   }
+}
+
+.pj-cta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-5);
+  padding-bottom: var(--sp-24);
+
+  @media (max-width: 768px) {
+    padding-bottom: var(--sp-16);
+  }
+}
+
+.pj-cta__text {
+  font-size: var(--text-body-lg);
+  text-wrap: balance;
+  color: var(--color-text-secondary);
 }
 
 .pj-header {

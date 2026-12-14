@@ -60,9 +60,9 @@
   // mais claro: o tom anterior ficava em ~4:1 sobre o azul-ardosia
   color: #c9dbe5;
   margin: 0 auto var(--sp-10);
-  max-width: 540px;
+  max-width: 600px;
   line-height: 1.75;
-  text-wrap: balance;
+  text-wrap: pretty;
   position: relative;
 }
 
@@ -103,7 +103,7 @@
   background: transparent;
   color: #e4eff5;
   // 0.3 lia como botao desabilitado ao lado do primario branco
-  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
   font-family: var(--font-display);
   font-weight: 600;
 
