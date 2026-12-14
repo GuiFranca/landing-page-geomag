@@ -1,14 +1,20 @@
 <section id="tecnologia" class="dark-panel section" aria-labelledby="tecnologia-title">
   <!-- desktop: texto e CTA a esquerda, cards em linha a direita (antes 3 cards curtos e meia secao vazia) -->
   <div class="container tech-layout">
-    <div class="tech-header" appReveal>
-      <div class="s-label">Tecnologia</div>
-      <h2 id="tecnologia-title" class="s-title">
-        Equipamentos de <span class="gradient-text">Ponta</span>
-      </h2>
-      <p class="s-desc">
-        Utilizamos as tecnologias mais avançadas do mercado para garantir máxima precisão e
-        eficiência em cada projeto.
+    <div class="tech-intro">
+      <div class="tech-header" appReveal>
+        <div class="s-label">Tecnologia</div>
+        <h2 id="tecnologia-title" class="s-title">
+          Equipamentos de <span class="gradient-text">Ponta</span>
+        </h2>
+        <p class="s-desc">
+          Utilizamos as tecnologias mais avançadas do mercado para garantir máxima precisão e
+          eficiência em cada projeto.
+        </p>
+      </div>
+      <p class="tech-cta" appReveal [revealDelay]="0.4">
+        Quer essa precisão no seu projeto?
+        <a href="#contato" class="btn btn--primary">Falar com um topógrafo</a>
       </p>
     </div>
 
@@ -23,24 +29,5 @@
         </div>
       }
     </div>
-
-    <p class="tech-cta" appReveal [revealDelay]="0.4">
-      Quer essa precisão no seu projeto?
-      <a href="#contato" class="tech-cta__link"
-        >Falar com um topógrafo
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M5 12h14M13 5l7 7-7 7" /></svg
-      ></a>
-    </p>
   </div>
 </section>

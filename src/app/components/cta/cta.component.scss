@@ -74,7 +74,8 @@
   position: relative;
 
   .btn {
-    min-width: 260px;
+    // botoes com a mesma largura (o do WhatsApp tem texto mais longo)
+    min-width: 290px;
     justify-content: center;
   }
 }
