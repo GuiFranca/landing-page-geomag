@@ -2,10 +2,12 @@
   <div class="cta-glow"></div>
   <div class="container">
     <div class="cta-content" appReveal>
-      <h2 id="contato-title" class="cta-headline">Pronto para iniciar seu <em>projeto</em>?</h2>
+      <h2 id="contato-title" class="cta-headline">
+        Qual levantamento o seu <em>projeto</em> precisa?
+      </h2>
       <p class="cta-sub">
-        Entre em contato conosco e receba um orçamento personalizado para suas necessidades em
-        topografia.
+        Levantamento topográfico, georreferenciamento ou regularização de imóvel: conte o seu caso e
+        receba um orçamento personalizado.
       </p>
       <div class="cta-actions">
         <a
@@ -23,7 +25,7 @@
               d="M12 0C5.373 0 0 5.373 0 12c0 2.116.553 4.104 1.519 5.832L.525 23.475l5.764-1.009A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.82c-1.974 0-3.846-.527-5.479-1.484l-.393-.233-4.076.713.726-3.974-.256-.408A9.784 9.784 0 012.18 12c0-5.422 4.399-9.82 9.82-9.82 5.422 0 9.82 4.398 9.82 9.82 0 5.422-4.398 9.82-9.82 9.82z"
             />
           </svg>
-          Fale Conosco
+          Chamar no WhatsApp
         </a>
         <a [href]="emailUrl" (click)="onEmailClick()" class="btn btn--cta-outline btn--lg">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -33,6 +35,18 @@
           Enviar E-mail
         </a>
       </div>
+      <p class="cta-trust">
+        <span>Registro CREA-SP</span><span class="cta-trust__sep" aria-hidden="true">·</span
+        ><span>Sede em Capivari, SP</span><span class="cta-trust__sep" aria-hidden="true">·</span
+        ><a
+          class="cta-trust__phone"
+          [href]="whatsappUrl"
+          (click)="onWhatsAppClick()"
+          target="_blank"
+          rel="noopener noreferrer"
+          >WhatsApp {{ whatsappLabel }}</a
+        >
+      </p>
     </div>
   </div>
 </section>

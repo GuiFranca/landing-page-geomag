@@ -1,4 +1,5 @@
 .dark-panel {
+  padding-bottom: var(--sp-20);
   background: var(--gradient-dark-panel);
   color: #e4eff5;
   position: relative;
@@ -18,8 +19,15 @@
     color: #e4eff5;
   }
 
+  // o gradiente padrao comeca em #3a6880, escuro demais sobre o painel
+  .gradient-text {
+    background: linear-gradient(135deg, #5cb8d4 0%, #8fd0e4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
   .s-desc {
-    color: #7a9fb5;
+    color: #a9bccb;
   }
 
   .s-label {
@@ -36,12 +44,39 @@
   position: relative;
 }
 
+.clients-rows {
+  margin-top: var(--sp-12);
+  // sangra ate as bordas da tela: o fade acontece na borda do viewport, nao no meio dos logos
+  margin-inline: calc(50% - 50vw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
 .clients-marquee {
   overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
-  margin-top: var(--sp-12);
+  // folga vertical: logos com escala otica > 1 passam da altura da faixa e eram cortados
+  padding-block: var(--sp-3);
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
   position: relative;
+
+  // segunda faixa no sentido oposto e em outro ritmo: as duas nunca andam "juntas"
+  &--reverse .clients-track {
+    animation-direction: reverse;
+    animation-duration: 52s;
+    // meia coluna (logo + gap) deslocada: as duas faixas nao formam uma grade de colunas
+    margin-left: calc(-0.5 * (152px + var(--sp-16)));
+
+    @media (max-width: 1024px) {
+      margin-left: calc(-0.5 * (136px + var(--sp-12)));
+    }
+  }
+}
+
+// grade estatica: so no mobile
+.clients-grid {
+  display: none;
 }
 
 .clients-track {
@@ -64,22 +99,35 @@
   padding-right: var(--sp-16);
 }
 
+// Logos em silhueta clara direto no painel escuro: cada cliente manda o logo com cores e fundos
+// proprios, e caixas brancas lado a lado viravam um mosaico desigual. A caixa e fixa (largura e
+// altura iguais) para o marquee ter ritmo uniforme; object-fit centraliza o desenho nela.
 .clients-logo {
-  height: 72px;
-  width: auto;
-  max-width: 180px;
+  height: 44px;
+  width: 152px;
   object-fit: contain;
   flex-shrink: 0;
-  padding: var(--sp-3);
-  background: rgba(255, 255, 255, 0.92);
-  border-radius: var(--r-lg);
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+  // equaliza o peso otico entre logos (fator por logo no componente)
+  scale: var(--logo-scale, 1);
   transition:
-    transform var(--dur-medium) ease,
-    box-shadow var(--dur-medium) ease;
+    opacity var(--dur-medium) ease,
+    transform var(--dur-medium) ease;
+
+  // desenho com areas vazadas: silhueta viraria um bloco, entao inverte em tons de cinza
+  &--knockout {
+    filter: grayscale(1) invert(1);
+  }
+
+  // quase quadrado: limitado pela altura, cresce para ter peso otico parecido com os horizontais
+  &--compact {
+    height: 60px;
+  }
 
   &:hover {
-    transform: scale(1.08);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    opacity: 1;
+    transform: scale(1.06);
   }
 }
 
@@ -123,25 +171,40 @@
   }
 
   .clients-logo {
-    height: 56px;
-    max-width: 150px;
+    height: 40px;
+    width: 136px;
+  }
+
+  .clients-logo--compact {
+    height: 54px;
   }
 }
 
+// No celular o marquee mostrava 3 logos cortados na borda; vira uma grade estatica com todos.
 @media (max-width: 640px) {
-  .clients-track {
-    animation-duration: 55s;
+  .clients-rows {
+    display: none;
   }
 
-  .clients-group {
-    gap: var(--sp-10);
-    padding-right: var(--sp-10);
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-8) var(--sp-4);
+    margin-top: var(--sp-10);
+    justify-items: center;
+    align-items: center;
   }
 
   .clients-logo {
-    height: 56px;
-    max-width: 140px;
-    padding: var(--sp-2) var(--sp-3);
+    height: 32px;
+    // a celula (~98px) limita a largura: escala > 1 fazia logos largos (Vettor, Zorzi)
+    // passarem da coluna e da margem. No mobile o ajuste otico so reduz.
+    width: 100%;
+    scale: min(var(--logo-scale, 1), 1);
+  }
+
+  .clients-logo--compact {
+    height: 42px;
   }
 }
 
@@ -164,5 +227,9 @@
   .clients-marquee {
     mask-image: none;
     -webkit-mask-image: none;
+  }
+
+  .clients-rows {
+    margin-inline: 0;
   }
 }

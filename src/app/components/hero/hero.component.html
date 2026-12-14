@@ -1,12 +1,7 @@
 <section class="hero" id="inicio" aria-labelledby="hero-headline">
   <!-- Background layers -->
   <div class="hero__bg">
-    <canvas
-      #topoCanvas
-      class="hero__topo-canvas"
-      role="img"
-      aria-label="Visualização topográfica decorativa"
-    ></canvas>
+    <canvas #topoCanvas class="hero__topo-canvas" aria-hidden="true"></canvas>
     <div class="hero__grid"></div>
     <div class="hero__dots"></div>
     <div class="hero__scanline"></div>
@@ -49,10 +44,12 @@
           Solicitar Orçamento
         </a>
         <a href="#servicos" class="btn btn--outline btn--lg">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3" /></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7" /></svg>
           Nossos Serviços
         </a>
       </div>
+      <!-- mesmos dados da secao de contato, trazidos para a dobra -->
+      <p class="hero__trust">Registro CREA-SP · Sede em Capivari,&nbsp;SP</p>
       <div class="hero__stats">
         @for (stat of stats; track stat) {
           <div class="hero__stat">

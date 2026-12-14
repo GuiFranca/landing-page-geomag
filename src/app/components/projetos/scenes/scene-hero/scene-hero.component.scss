@@ -53,12 +53,23 @@
 
   &__kicker {
     margin-bottom: 14px;
+    color: var(--accent-light);
+    // chip translucido: o rotulo pequeno le sobre qualquer textura de foto
+    padding: 6px 14px;
+    border-radius: var(--r-full);
+    background: rgba(8, 20, 30, 0.6);
+    backdrop-filter: blur(6px);
+
+    &::before {
+      background: var(--accent-light);
+    }
   }
 
   &__title {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    // escala de h3: maior que o titulo da secao, competia com "Do voo a planta tecnica."
+    font-size: var(--text-h3);
     line-height: 1.05;
     letter-spacing: -0.02em;
     color: #fff;

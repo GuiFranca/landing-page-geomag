@@ -14,6 +14,7 @@
   box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
   transition:
     transform var(--dur-fast) var(--ease-spring),
+    opacity var(--dur-medium) var(--ease-out),
     box-shadow var(--dur-medium);
   animation: glowPulse 3s ease-in-out infinite;
 
@@ -36,6 +37,12 @@
     svg {
       width: 24px;
       height: 24px;
+    }
+
+    &--waiting {
+      opacity: 0;
+      transform: translateY(12px) scale(0.9);
+      pointer-events: none;
     }
   }
 }

@@ -1,8 +1,8 @@
 .ss {
-  padding: var(--pj-strip-padding, 80px) 0;
+  padding: var(--pj-strip-padding, 80px) 0 var(--pj-strip-padding-bottom, 96px);
 
   @media (max-width: 768px) {
-    padding: var(--pj-strip-padding-mobile, 48px) 0;
+    padding: var(--pj-strip-padding-mobile, 48px) 0 var(--pj-strip-padding-bottom-mobile, 64px);
   }
 
   &__grid {
@@ -14,36 +14,37 @@
       grid-template-columns: repeat(2, 1fr);
     }
 
+    // mobile: grade 2x2 (antes um segundo carrossel logo abaixo do carrossel das fotos)
     @media (max-width: 560px) {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
       gap: 12px;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 12px;
-      padding-left: 20px;
-      padding-right: 20px;
     }
   }
 
   &__card {
-    border-radius: 8px;
-    overflow: hidden;
-
-    @media (max-width: 560px) {
-      flex: 0 0 260px;
-      scroll-snap-align: start;
-    }
+    margin: 0;
   }
 
   &__thumb {
     aspect-ratio: 4 / 3;
     overflow: hidden;
+    border-radius: var(--r-md);
 
     img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+  }
+
+  &__caption {
+    margin-top: var(--sp-3);
+    // fonte do texto corrido: em mono pequeno as legendas liam como rodape tecnico
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+
+    @media (max-width: 560px) {
+      font-size: 0.875rem;
     }
   }
 }

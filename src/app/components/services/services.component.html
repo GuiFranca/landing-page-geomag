@@ -12,25 +12,67 @@
       </p>
     </div>
 
-    <div class="features-grid">
+    <div class="features-grid" id="servicos-lista" [class.features-grid--open]="expanded()">
       @for (s of services; track s; let i = $index) {
-        <div class="feat-card" appReveal [revealDelay]="(i + 1) * 0.1">
-          <span class="feat-card__num">{{ s.num }}</span>
+        <div
+          class="feat-card"
+          [class.feat-card--extra]="i >= mobileVisible"
+          appReveal
+          [revealDelay]="(i + 1) * 0.1"
+        >
           <div class="feat-card__icon">
-            <img
-              [src]="s.icon"
-              [alt]="s.title"
-              width="28"
-              height="28"
-              loading="lazy"
-              decoding="async"
-            />
+            <img [src]="s.icon" alt="" width="28" height="28" loading="lazy" decoding="async" />
           </div>
           <h3 class="feat-card__title">{{ s.title }}</h3>
           <p class="feat-card__desc">{{ s.description }}</p>
-          <span class="feat-card__tag">{{ s.tag }}</span>
         </div>
       }
+      @if (!expanded()) {
+        <button
+          type="button"
+          class="features-more"
+          aria-controls="servicos-lista"
+          [attr.aria-expanded]="expanded()"
+          (click)="expanded.set(true)"
+        >
+          Ver todos os {{ services.length }} serviços
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+      }
+      <a class="feat-card feat-card--cta" href="#contato" appReveal [revealDelay]="0.2">
+        <h3 class="feat-card__title">Não encontrou o serviço que precisa?</h3>
+        <p class="feat-card__desc">
+          Conte o seu caso: avaliamos a demanda e indicamos a solução técnica mais adequada.
+        </p>
+        <span class="feat-card__more">
+          Falar com a equipe
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </span>
+      </a>
     </div>
   </div>
 </section>

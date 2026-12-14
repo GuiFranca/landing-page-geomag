@@ -9,7 +9,7 @@ import { FooterComponent } from './components/footer/footer.component';
   imports: [RouterModule, RouterOutlet, HeaderComponent, FooterComponent],
   template: `
     <app-header></app-header>
-    <main>
+    <main id="main-content" tabindex="-1">
       <router-outlet></router-outlet>
     </main>
     <app-footer></app-footer>

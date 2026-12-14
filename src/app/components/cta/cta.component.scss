@@ -41,10 +41,12 @@
   letter-spacing: -0.01em;
   margin-bottom: var(--sp-5);
   color: #e4eff5;
+  text-wrap: balance;
 
   em {
     font-style: normal;
-    background: linear-gradient(135deg, #8dd4e8, #5cb8d4, #b8e4f0);
+    // simetrico para o shimmer dar a volta sem emenda (ver --gradient-text-loop)
+    background: linear-gradient(90deg, #8dd4e8, #5cb8d4, #b8e4f0, #5cb8d4, #8dd4e8);
     background-size: 200%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -55,10 +57,12 @@
 
 .cta-sub {
   font-size: var(--text-body-lg);
-  color: rgba(164, 196, 212, 0.9);
+  // mais claro: o tom anterior ficava em ~4:1 sobre o azul-ardosia
+  color: #c9dbe5;
   margin: 0 auto var(--sp-10);
-  max-width: 480px;
+  max-width: 600px;
   line-height: 1.75;
+  text-wrap: pretty;
   position: relative;
 }
 
@@ -68,6 +72,12 @@
   gap: var(--sp-4);
   flex-wrap: wrap;
   position: relative;
+
+  .btn {
+    // botoes com a mesma largura (o do WhatsApp tem texto mais longo)
+    min-width: 290px;
+    justify-content: center;
+  }
 }
 
 .btn--cta-primary {
@@ -93,19 +103,73 @@
 .btn--cta-outline {
   background: transparent;
   color: #e4eff5;
-  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  // 0.3 lia como botao desabilitado ao lado do primario branco
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
   font-family: var(--font-display);
   font-weight: 600;
 
   &:hover {
     background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.5);
+    border-color: rgba(255, 255, 255, 0.75);
   }
 }
 
+.cta-trust {
+  position: relative;
+  margin-top: var(--sp-6);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  color: #d7e4eb;
+
+  span,
+  a {
+    white-space: nowrap;
+  }
+}
+
+.cta-trust__phone {
+  // area de toque de 44px sem mudar a altura da linha
+  display: inline-block;
+  padding-block: 12px;
+  margin-block: -12px;
+  color: #e4eff5;
+  text-decoration: underline;
+  text-decoration-color: rgba(228, 239, 245, 0.4);
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.cta-trust__sep {
+  margin-inline: var(--sp-2);
+}
+
 @media (max-width: 640px) {
+  .cta-section {
+    padding: var(--sp-20) 0;
+  }
+
   .cta-actions {
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
+    max-width: 340px;
+    margin-inline: auto;
+
+    .btn {
+      justify-content: center;
+    }
+  }
+
+  .cta-trust {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .cta-trust__sep {
+    display: none;
   }
 }

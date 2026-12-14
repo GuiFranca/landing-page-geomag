@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener, signal } from '@angular/core';
 import { HeroComponent } from '../hero/hero.component';
 import { ServicesComponent } from '../services/services.component';
 import { ClientsComponent } from '../clients/clients.component';
@@ -24,6 +24,14 @@ import { trackWhatsAppClick } from '../../shared/analytics';
 })
 export class HomeComponent {
   whatsappFloatUrl = `https://wa.me/${environment.whatsappNumber}?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20topografia.`;
+
+  /** No mobile o hero ja tem o CTA de WhatsApp; o botao flutuante so aparece apos rolar. */
+  readonly pastHero = signal(false);
+
+  @HostListener('window:scroll')
+  onScroll(): void {
+    this.pastHero.set(window.scrollY > window.innerHeight * 0.7);
+  }
 
   onWhatsAppClick(): void {
     trackWhatsAppClick('float');

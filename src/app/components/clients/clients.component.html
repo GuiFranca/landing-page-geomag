@@ -10,39 +10,45 @@
       </p>
     </div>
 
-    <div class="clients-marquee" appReveal [revealDelay]="0.2">
-      <div class="clients-track">
-        <div class="clients-group">
-          @for (c of clients; track c) {
-            <img
-              [src]="c.logo"
-              [alt]="c.name"
-              class="clients-logo"
-              width="180"
-              height="72"
-              loading="lazy"
-              decoding="async"
-              (mouseenter)="showTooltip($event, c.name)"
-              (mouseleave)="hideTooltip()"
-            />
-          }
+    <ng-template #logo let-c>
+      <img
+        [src]="c.logo"
+        [alt]="c.name"
+        class="clients-logo"
+        [class.clients-logo--knockout]="c.knockout"
+        [class.clients-logo--compact]="c.compact"
+        [style.--logo-scale]="c.scale ?? 1"
+        width="180"
+        height="72"
+        loading="lazy"
+        decoding="async"
+        (mouseenter)="showTooltip($event, c.name)"
+        (mouseleave)="hideTooltip()"
+      />
+    </ng-template>
+
+    <!-- desktop/tablet: duas faixas em marquee, sentidos opostos -->
+    <div class="clients-rows" appReveal [revealDelay]="0.2">
+      @for (row of rows; track $index; let r = $index) {
+        <div class="clients-marquee" [class.clients-marquee--reverse]="r === 1">
+          <div class="clients-track">
+            @for (copy of [0, 1]; track copy) {
+              <div class="clients-group" [attr.aria-hidden]="copy === 1 ? 'true' : null">
+                @for (c of row; track c.name) {
+                  <ng-container *ngTemplateOutlet="logo; context: { $implicit: c }" />
+                }
+              </div>
+            }
+          </div>
         </div>
-        <div class="clients-group" aria-hidden="true">
-          @for (c of clients; track c) {
-            <img
-              [src]="c.logo"
-              [alt]="c.name"
-              class="clients-logo"
-              width="180"
-              height="72"
-              loading="lazy"
-              decoding="async"
-              (mouseenter)="showTooltip($event, c.name)"
-              (mouseleave)="hideTooltip()"
-            />
-          }
-        </div>
-      </div>
+      }
+    </div>
+
+    <!-- mobile: grade estatica com todos os logos (o marquee mostrava 3 cortados) -->
+    <div class="clients-grid" appReveal [revealDelay]="0.2">
+      @for (c of clients; track c.name) {
+        <ng-container *ngTemplateOutlet="logo; context: { $implicit: c }" />
+      }
     </div>
 
     <div
