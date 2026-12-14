@@ -14,27 +14,14 @@
       grid-template-columns: repeat(2, 1fr);
     }
 
+    // mobile: grade 2x2 (antes um segundo carrossel logo abaixo do carrossel das fotos)
     @media (max-width: 560px) {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
       gap: 12px;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 12px;
-      // sangra ate a borda da tela: o card seguinte aparece cortado pela tela, nao pelo gutter
-      margin-inline: calc(-1 * var(--sp-8));
-      padding-inline: var(--sp-8);
-      scroll-padding-inline: var(--sp-8);
     }
   }
 
   &__card {
     margin: 0;
-
-    @media (max-width: 560px) {
-      flex: 0 0 78%;
-      scroll-snap-align: start;
-    }
   }
 
   &__thumb {
@@ -55,5 +42,9 @@
     font-size: 0.9375rem;
     font-weight: 500;
     color: var(--color-text-secondary);
+
+    @media (max-width: 560px) {
+      font-size: 0.875rem;
+    }
   }
 }

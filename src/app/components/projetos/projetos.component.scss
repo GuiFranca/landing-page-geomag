@@ -34,6 +34,13 @@
   @media (max-width: 768px) {
     padding-bottom: var(--sp-16);
   }
+
+  @media (max-width: 640px) {
+    .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
 }
 
 .pj-cta__text {

@@ -140,6 +140,12 @@
   letter-spacing: 0.02em;
   // accent-light dava ~3.7:1 sobre o azul do card
   color: #a6dcee;
+  // le como botao secundario dentro do card, nao como link solto
+  align-self: flex-start;
+  justify-self: start;
+  padding: var(--sp-2) var(--sp-5);
+  border: 1.5px solid rgba(166, 220, 238, 0.6);
+  border-radius: var(--r-full);
 
   svg {
     transition: transform var(--dur-medium) var(--ease-out);

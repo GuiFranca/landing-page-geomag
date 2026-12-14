@@ -49,12 +49,15 @@
   &__overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.72) 0%,
-      rgba(0, 0, 0, 0.3) 55%,
-      rgba(0, 0, 0, 0.1) 100%
-    );
+    // a legenda fica na base: o gradiente vertical garante leitura sobre foto clara
+    background:
+      linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.55) 100%),
+      linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.82) 0%,
+        rgba(0, 0, 0, 0.45) 55%,
+        rgba(0, 0, 0, 0.15) 100%
+      );
     pointer-events: none;
 
     // no mobile a legenda fica sobre a base da imagem: escurece so a metade de baixo

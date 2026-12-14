@@ -98,15 +98,15 @@
   width: 52px;
   height: 52px;
   border-radius: var(--r-lg);
-  background: rgba(92, 184, 212, 0.12);
-  border: 1px solid rgba(92, 184, 212, 0.28);
+  background: rgba(92, 184, 212, 0.2);
+  border: 1px solid rgba(92, 184, 212, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
 
   img {
-    width: 30px;
-    height: 30px;
+    width: 34px;
+    height: 34px;
     object-fit: contain;
     // icones PNG de linha escura: viram linha clara para ler no painel escuro
     filter: brightness(0) invert(0.88);
@@ -123,7 +123,7 @@
 
 .tech-item__desc {
   font-size: var(--text-body-sm);
-  color: #9fb6c6;
+  color: #b8c7d3;
   line-height: 1.7;
 }
 
@@ -178,5 +178,11 @@
   .tech-item__icon {
     width: 44px;
     height: 44px;
+  }
+
+  // botao na largura toda: alvo grande para o polegar
+  .tech-cta .btn {
+    width: 100%;
+    justify-content: center;
   }
 }
