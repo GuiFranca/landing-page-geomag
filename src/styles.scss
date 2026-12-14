@@ -356,12 +356,15 @@ a {
   line-height: 1.1;
   color: var(--color-text-primary);
   margin-bottom: var(--sp-4);
+  // evita uma palavra sozinha na segunda linha ("Equipamentos de / Ponta")
+  text-wrap: balance;
 }
 .s-desc {
   font-size: var(--text-body-lg);
   color: var(--color-text-secondary);
   max-width: 600px;
   line-height: 1.7;
+  text-wrap: pretty;
 }
 .gradient-text {
   background: var(--gradient-text);

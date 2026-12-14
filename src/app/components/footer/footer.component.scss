@@ -16,7 +16,8 @@
   margin-bottom: var(--sp-4);
 
   img {
-    height: 28px;
+    // 28px deixava o "TOPOGRAFIA & PROJETOS" do logo ilegivel
+    height: 36px;
     width: auto;
   }
 }
