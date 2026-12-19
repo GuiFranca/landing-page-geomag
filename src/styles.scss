@@ -50,6 +50,16 @@
   --gradient-section: linear-gradient(180deg, #f5f8fa 0%, #edf3f7 100%);
   --gradient-card: linear-gradient(160deg, #ffffff 0%, #f7fbfd 100%);
   --gradient-text: linear-gradient(135deg, #3a6880 0%, #2e8fb0 60%, #5cb8d4 100%);
+  // Versao simetrica (comeca e termina na mesma cor) para o shimmer: com background-size 200%
+  // o gradiente se repete sem emenda visivel quando a animacao da a volta.
+  --gradient-text-loop: linear-gradient(
+    90deg,
+    #3a6880 0%,
+    #2e8fb0 25%,
+    #5cb8d4 50%,
+    #2e8fb0 75%,
+    #3a6880 100%
+  );
   --gradient-dark-panel: linear-gradient(165deg, #0a1a26 0%, #061018 100%);
 
   --glow-brand: rgba(74, 128, 164, 0.15);
@@ -311,6 +321,11 @@ a {
   position: relative;
   padding: var(--sp-32) 0;
   overflow: hidden;
+
+  // 128px de respiro antes de cada rotulo ocupava 1/6 da tela do celular
+  @media (max-width: 640px) {
+    padding: var(--sp-20) 0;
+  }
 }
 
 /* ---- Section Headers ---- */
@@ -341,12 +356,15 @@ a {
   line-height: 1.1;
   color: var(--color-text-primary);
   margin-bottom: var(--sp-4);
+  // evita uma palavra sozinha na segunda linha ("Equipamentos de / Ponta")
+  text-wrap: balance;
 }
 .s-desc {
   font-size: var(--text-body-lg);
   color: var(--color-text-secondary);
   max-width: 600px;
   line-height: 1.7;
+  text-wrap: pretty;
 }
 .gradient-text {
   background: var(--gradient-text);

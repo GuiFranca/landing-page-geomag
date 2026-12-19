@@ -28,6 +28,7 @@ const STYLES = 'src/styles.scss';
 const HEADER = 'src/app/components/header/header.component.scss';
 const FOOTER = 'src/app/components/footer/footer.component.scss';
 const HERO = 'src/app/components/hero/hero.component.scss';
+const TECH = 'src/app/components/tech-panel/tech-panel.component.scss';
 
 const fileCache = new Map();
 function read(relPath) {
@@ -142,6 +143,17 @@ function darkestStop(tokenName) {
   return { hex: worst.toLowerCase(), origin: `${tokenName} (stop mais escuro de ${stops.length})` };
 }
 
+/** Fonte: stop mais claro de um gradiente — o pior caso para texto CLARO por cima. */
+function lightestStop(tokenName) {
+  const raw = tokenValue(tokenName);
+  const stops = raw.match(/#[0-9a-fA-F]{3,8}/g);
+  if (!stops || stops.length === 0) {
+    throw new Error(`nenhum stop hex em ${tokenName}: "${raw}"`);
+  }
+  const worst = stops.reduce((a, b) => (luminance(a) >= luminance(b) ? a : b));
+  return { hex: worst.toLowerCase(), origin: `${tokenName} (stop mais claro de ${stops.length})` };
+}
+
 /* ---------- WCAG ---------- */
 
 function luminance(hex) {
@@ -163,10 +175,30 @@ function ratio(a, b) {
 function buildChecks() {
   const footerBg = decl(FOOTER, '.footer', 'background');
   return [
-    { label: '--color-text-secondary', fg: tok('--color-text-secondary'), bg: footerBg, where: 'footer__link' },
-    { label: '--color-text-muted', fg: tok('--color-text-muted'), bg: tok('--color-bg-base'), where: 'metric-card__lbl' },
-    { label: '.s-label', fg: tok('--brand-500'), bg: tok('--color-bg-base'), where: 'eyebrow em secao clara' },
-    { label: '.s-label', fg: tok('--brand-500'), bg: tok('--color-bg-elevated'), where: 'eyebrow sobre card' },
+    {
+      label: '--color-text-secondary',
+      fg: tok('--color-text-secondary'),
+      bg: footerBg,
+      where: 'footer__link',
+    },
+    {
+      label: '--color-text-muted',
+      fg: tok('--color-text-muted'),
+      bg: tok('--color-bg-base'),
+      where: 'metric-card__lbl',
+    },
+    {
+      label: '.s-label',
+      fg: tok('--brand-500'),
+      bg: tok('--color-bg-base'),
+      where: 'eyebrow em secao clara',
+    },
+    {
+      label: '.s-label',
+      fg: tok('--brand-500'),
+      bg: tok('--color-bg-elevated'),
+      where: 'eyebrow sobre card',
+    },
     {
       label: '.hero__stat-lbl',
       fg: decl(HERO, '.hero__stat-lbl', 'color'),
@@ -179,9 +211,24 @@ function buildChecks() {
       bg: decl(HEADER, '.skip-link', 'background'),
       where: 'skip link em foco',
     },
-    { label: '.footer__desc', fg: decl(FOOTER, '.footer__desc', 'color'), bg: footerBg, where: 'footer descricao' },
-    { label: '.footer__cert', fg: decl(FOOTER, '.footer__cert', 'color'), bg: footerBg, where: 'footer certificacao' },
-    { label: '.footer__tagline', fg: decl(FOOTER, '.footer__tagline', 'color'), bg: footerBg, where: 'footer tagline' },
+    {
+      label: '.footer__desc',
+      fg: decl(FOOTER, '.footer__desc', 'color'),
+      bg: footerBg,
+      where: 'footer descricao',
+    },
+    {
+      label: '.footer__cert',
+      fg: decl(FOOTER, '.footer__cert', 'color'),
+      bg: footerBg,
+      where: 'footer certificacao',
+    },
+    {
+      label: '.tech-item__desc',
+      fg: decl(TECH, '.tech-item__desc', 'color'),
+      bg: lightestStop('--gradient-dark-panel'),
+      where: 'descricao dos cards de tecnologia no painel escuro',
+    },
   ];
 }
 

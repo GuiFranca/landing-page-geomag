@@ -3,7 +3,7 @@
     <!-- Desktop / Tablet footer grid -->
     <div class="footer__grid">
       <!-- Brand Column -->
-      <div>
+      <div class="footer__col--brand">
         <div class="footer__logo">
           <img
             src="assets/images/logo-nova/logo-horizontal-subtitulo.webp"
@@ -18,10 +18,7 @@
           Topografia e projetos de alta precisão geoespacial para infraestrutura, construção civil e
           planejamento territorial.
         </p>
-        <div class="footer__cert">
-          CREA-SP Registrado<br />
-          Capivari · SP · Brasil
-        </div>
+        <div class="footer__cert">Registro CREA-SP</div>
       </div>
 
       <!-- Services Column -->
@@ -33,18 +30,10 @@
               <a [href]="link.href">{{ link.label }}</a>
             </li>
           }
-        </ul>
-      </div>
-
-      <!-- Technology Column -->
-      <div>
-        <div class="footer__col-ttl">Tecnologia</div>
-        <ul class="footer__links">
-          @for (link of techLinks; track link) {
-            <li>
-              <a [href]="link.href">{{ link.label }}</a>
-            </li>
-          }
+          <!-- a lista mostra 5 dos 11 servicos: o link deixa claro que ha mais -->
+          <li>
+            <a href="#servicos" class="footer__more">Ver todos os serviços →</a>
+          </li>
         </ul>
       </div>
 
@@ -53,20 +42,26 @@
         <div class="footer__col-ttl">Contato</div>
         <ul class="footer__links">
           <li>
-            <a href="mailto:cesar@geomag.live">cesar&#64;geomag.live</a>
-          </li>
-          <li>
-            <a href="https://wa.me/5519981837219" target="_blank" rel="noopener noreferrer"
-              >(19) 98183-7219</a
+            <a href="mailto:cesar@geomag.live" class="footer__contact footer__contact--mail"
+              >cesar&#64;geomag.live</a
             >
           </li>
-          @for (link of companyLinks; track link) {
-            <li>
-              <a [href]="link.href">{{ link.label }}</a>
-            </li>
-          }
           <li>
-            <a [href]="mapsUrl" target="_blank" rel="noopener noreferrer" class="footer__address">
+            <a
+              [href]="whatsappUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer__contact footer__contact--phone"
+              >WhatsApp {{ whatsappLabel }}</a
+            >
+          </li>
+          <li>
+            <a
+              [href]="mapsUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer__contact footer__contact--pin"
+            >
               Capivari, SP · Brasil
             </a>
           </li>
@@ -75,34 +70,19 @@
     </div>
 
     <div class="footer__bottom">
-      <span class="footer__copy"
-        >© {{ currentYear }} GeoMAG Topografia e Projetos · Todos os direitos reservados</span
-      >
-      <span class="footer__tagline">Design System v2.0</span>
-    </div>
-
-    <!-- Mobile-only compact footer -->
-    <div class="footer__mobile">
-      <div class="footer__logo">
-        <img
-          src="assets/images/logo-nova/logo-horizontal-subtitulo.webp"
-          alt="GeoMAG Topografia e Projetos"
-          width="131"
-          height="24"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-
-      <div class="footer__mobile-links">
-        <a href="https://wa.me/5519981837219" target="_blank" rel="noopener noreferrer"
-          >(19) 98183-7219</a
+      <span class="footer__copy">
+        <span>© {{ currentYear }} GeoMAG Topografia e Projetos</span>
+        <span class="footer__copy-sep" aria-hidden="true"> · </span>
+        <span>Todos os direitos reservados</span>
+        <span class="footer__copy-sep" aria-hidden="true"> · </span>
+        <span
+          >Desenvolvido por
+          <a href="https://gifralabs.com.br" class="footer__credit" target="_blank" rel="noopener"
+            >Gifra Labs</a
+          ></span
         >
-        <a href="mailto:cesar@geomag.live">cesar&#64;geomag.live</a>
-        <a [href]="mapsUrl" target="_blank" rel="noopener noreferrer">Capivari, SP · Brasil</a>
-      </div>
-
-      <span class="footer__copy">© {{ currentYear }} GeoMAG · Todos os direitos reservados</span>
+      </span>
+      <a href="#inicio" class="footer__top">Voltar ao topo ↑</a>
     </div>
   </div>
 </footer>

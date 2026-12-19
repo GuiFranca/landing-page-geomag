@@ -76,6 +76,9 @@ export class SceneLayerMorphComponent implements AfterViewInit, OnDestroy {
   }
 
   onTouchEnd(e: TouchEvent): void {
+    // No mobile os cards ficam num carrossel horizontal: o deslize lateral rola o carrossel,
+    // e as camadas trocam pelos botoes. Trocar camada no mesmo gesto brigaria com a rolagem.
+    if (this.isMobile) return;
     if (!this.isMobile && !this.prefersReducedMotion) {
       this.startAutoAdvance();
     }

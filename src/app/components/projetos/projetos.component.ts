@@ -11,7 +11,7 @@ const VID = (path: string) => `assets/videos/projetos/${path}`;
 const SCENES: Scene[] = [
   {
     kind: 'hero',
-    kicker: 'Do voo à planta',
+    kicker: 'Aerofotogrametria RTK',
     title: 'O terreno em alta resolução.',
     video: {
       src: VID('beira-rio-transition.mp4'),
@@ -85,21 +85,28 @@ const SCENES: Scene[] = [
         id: 'casa-branca',
         thumb: IMG('casa-branca-thumb.jpg'),
         alt: 'Pranchas técnicas georreferenciadas',
+        caption: 'Pranchas georreferenciadas',
+        crop: { x: 100, y: 120, width: 480 },
       },
       {
         id: 'golinelli',
         thumb: IMG('golinelli-thumb.jpg'),
         alt: 'Prancha LEPAC — Parque Golinelli',
+        caption: 'Prancha LEPAC',
+        crop: { x: 40, y: 150, width: 490 },
       },
       {
         id: 'estrela-do-sul',
         thumb: IMG('estrela-do-sul-thumb.jpg'),
         alt: 'Projeto de loteamento',
+        caption: 'Projeto de loteamento',
+        crop: { x: 170, y: 140, width: 360 },
       },
       {
         id: 'terraplanagem',
         thumb: IMG('terraplanagem-01-thumb.jpg'),
         alt: 'Evolução de obra — terraplanagem',
+        caption: 'Acompanhamento de terraplenagem',
       },
     ],
   },

@@ -122,7 +122,7 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.25fr 0.75fr;
   gap: var(--sp-16);
   align-items: center;
   width: 100%;
@@ -142,7 +142,8 @@
   gap: var(--sp-3);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  color: var(--accent);
+  // accent (#2e8fb0) dava ~3.4:1 no fundo claro; accent-dark passa de 4.5:1
+  color: var(--accent-dark);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   margin-bottom: var(--sp-6);
@@ -161,9 +162,11 @@
 
 .hero__headline {
   font-family: var(--font-display);
-  font-size: var(--text-h1);
+  // teto menor que o --text-h1 global: assim "Topografia e Projetos" cabe numa linha so
+  font-size: min(var(--text-h1), 4.4rem);
   font-weight: 700;
   line-height: 1.05;
+  text-wrap: balance;
   letter-spacing: -0.015em;
   color: var(--color-text-primary);
   margin-bottom: var(--sp-6);
@@ -171,7 +174,7 @@
 
   em {
     font-style: normal;
-    background: var(--gradient-text);
+    background: var(--gradient-text-loop);
     background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -183,9 +186,10 @@
 .hero__sub {
   font-size: var(--text-body-lg);
   font-weight: 300;
-  line-height: 1.8;
+  line-height: 1.7;
   color: var(--color-text-secondary);
-  max-width: 440px;
+  max-width: 500px;
+  text-wrap: pretty;
   margin-bottom: var(--sp-10);
   animation: fadeUp var(--dur-slow) var(--ease-out) 0.5s both;
 }
@@ -195,8 +199,28 @@
   align-items: center;
   gap: var(--sp-4);
   flex-wrap: wrap;
-  margin-bottom: var(--sp-12);
+  margin-bottom: var(--sp-5);
   animation: fadeUp var(--dur-slow) var(--ease-out) 0.65s both;
+}
+
+.hero__trust {
+  margin-bottom: var(--sp-10);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  animation: fadeUp var(--dur-slow) var(--ease-out) 0.72s both;
+}
+
+// borda global do outline (0.25) some sobre o fundo claro do hero ao lado do primario
+.hero__actions .btn--outline {
+  // borda >= 3:1 sobre o fundo claro (antes 0.5 de alpha, ~2:1)
+  border-color: var(--brand-400);
+  background: rgba(255, 255, 255, 0.45);
+
+  &:hover {
+    border-color: var(--brand-400);
+    background: rgba(255, 255, 255, 0.7);
+  }
 }
 
 .hero__stats {
@@ -234,9 +258,9 @@
 
 .hero__stat-lbl {
   font-family: var(--font-mono);
-  font-size: 0.67rem;
-  color: var(--color-text-muted);
-  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1.65;
   white-space: pre-line;
@@ -474,6 +498,8 @@
 
   .hero__sub {
     max-width: 100%;
+    // centralizado em 5 linhas, "pretty" deixava "e agronegocio." sozinho na ultima
+    text-wrap: balance;
   }
 
   .hero__stats,
@@ -487,7 +513,29 @@
     padding-top: 80px;
   }
 
+  // sem a quebra fixa o text-wrap: balance distribui em 3 linhas e o "e" nao fica orfao
+  .hero__headline br {
+    display: none;
+  }
+
   .hero__stats {
     gap: var(--sp-6);
+  }
+
+  // cantoneiras no mobile: as de baixo caem nos numeros, as de cima apertam o rotulo
+  .hcorner {
+    display: none;
+  }
+
+  // botoes empilhados com a mesma largura, bordas alinhadas
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 320px;
+    margin-inline: auto;
+
+    .btn {
+      justify-content: center;
+    }
   }
 }
