@@ -83,6 +83,24 @@
   text-wrap: balance;
 }
 
+.footer__credit {
+  // area de toque de 44px sem mudar a altura da linha
+  display: inline-block;
+  padding-block: 12px;
+  margin-block: -12px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(74, 128, 164, 0.4);
+  text-underline-offset: 3px;
+  transition: color var(--dur-fast) var(--ease-out);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--brand-500);
+    text-decoration-color: currentColor;
+  }
+}
+
 .footer__top {
   display: inline-flex;
   align-items: center;
